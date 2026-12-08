@@ -59,12 +59,21 @@ export class EmptyPlaceholder extends LitElement {
   }
 
   private static get MESSAGE_COLLECTION_ERROR() {
-    // prettier-ignore
     return msg(
-    html`The search engine encountered an error while loading this collection.
-      If the problem persists, please let us know at
-      <a href="mailto:info@archive.org">info@archive.org</a>.`,
+      'The search engine encountered an error while loading this collection.',
     );
+  }
+
+  private static get MESSAGE_SERVICE_ERROR() {
+    return msg('Search is having trouble right now.');
+  }
+
+  private static get MESSAGE_SERVICE_ERROR_DETAIL() {
+    return msg('This is a problem on our end, not with your search.');
+  }
+
+  private static get LABEL_RETRY() {
+    return msg('Try again');
   }
 
   private static get QUERY_ERROR_DETAILS_MESSAGE() {
@@ -78,6 +87,8 @@ export class EmptyPlaceholder extends LitElement {
   @property({ type: Boolean }) isCollection?: false;
 
   @property({ type: String }) detailMessage?: string = '';
+
+  @property({ type: Boolean }) serviceFailure = false;
 
   render() {
     return this.placeholderType ? html`${this.placeholderTemplate}` : nothing;
@@ -133,7 +144,39 @@ export class EmptyPlaceholder extends LitElement {
     `;
   }
 
+  private get serviceErrorTemplate(): TemplateResult {
+    return html`
+      <h2 class="title" data-testid="error-service-text-msg">
+        ${EmptyPlaceholder.MESSAGE_SERVICE_ERROR}
+      </h2>
+      <div>${nullResultIcon}</div>
+      <p class="error-details">
+        ${EmptyPlaceholder.MESSAGE_SERVICE_ERROR_DETAIL}
+      </p>
+      ${this.retryButtonTemplate}
+    `;
+  }
+
+  private get retryButtonTemplate(): TemplateResult {
+    return html`
+      <button
+        type="button"
+        class="retry-button"
+        data-testid="error-retry-button"
+        @click=${this.retryClicked}
+      >
+        ${EmptyPlaceholder.LABEL_RETRY}
+      </button>
+    `;
+  }
+
+  private retryClicked(): void {
+    this.dispatchEvent(new CustomEvent('retryRequested'));
+  }
+
   private get queryErrorTemplate(): TemplateResult {
+    if (this.serviceFailure) return this.serviceErrorTemplate;
+
     // Added data-testid for Playwright testing
     return html`
       <h2 class="title" data-testid="error-query-text-msg">
@@ -143,10 +186,13 @@ export class EmptyPlaceholder extends LitElement {
       <p class="error-details">
         ${EmptyPlaceholder.QUERY_ERROR_DETAILS_MESSAGE} ${this.detailMessage}
       </p>
+      ${this.retryButtonTemplate}
     `;
   }
 
   private get collectionErrorTemplate(): TemplateResult {
+    if (this.serviceFailure) return this.serviceErrorTemplate;
+
     // Added data-testid for Playwright testing
     return html`
       <h2 class="title" data-testid="error-collection-text-msg">
@@ -156,6 +202,7 @@ export class EmptyPlaceholder extends LitElement {
       <p class="error-details">
         ${EmptyPlaceholder.QUERY_ERROR_DETAILS_MESSAGE} ${this.detailMessage}
       </p>
+      ${this.retryButtonTemplate}
     `;
   }
 
@@ -199,6 +246,22 @@ export class EmptyPlaceholder extends LitElement {
       .error-details {
         font-size: 1.2rem;
         word-break: break-word;
+      }
+
+      .retry-button {
+        font: inherit;
+        font-size: 1.4rem;
+        padding: 0.8rem 2rem;
+        border: 1px solid var(--ia-theme-link-color, #4b64ff);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--ia-theme-link-color, #4b64ff);
+        cursor: pointer;
+      }
+      .retry-button:hover,
+      .retry-button:focus-visible {
+        background: var(--ia-theme-link-color, #4b64ff);
+        color: #fff;
       }
     `;
   }

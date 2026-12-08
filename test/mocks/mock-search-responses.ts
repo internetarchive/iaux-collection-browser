@@ -1414,6 +1414,17 @@ export const getMockErrorResult: () => Result<
   }),
 });
 
+export const getMockEngineErrorResult: () => Result<
+  SearchResponse,
+  SearchServiceError
+> = () => ({
+  error: new SearchServiceError(
+    SearchServiceErrorType.searchEngineError,
+    'foo',
+    { message: 'bar' },
+  ),
+});
+
 export const getMockMalformedResult: () => Result<
   SearchResponse,
   SearchServiceError

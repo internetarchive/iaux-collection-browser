@@ -3,7 +3,11 @@ import { html } from 'lit';
 import sinon from 'sinon';
 import { sendKeys } from '@web/test-runner-commands';
 import type { InfiniteScroller } from '@internetarchive/infinite-scroller';
-import { FilterConstraint, SearchType } from '@internetarchive/search-service';
+import {
+  FilterConstraint,
+  SearchParams,
+  SearchType,
+} from '@internetarchive/search-service';
 import type { IAHistogramDateRange } from '@internetarchive/elements/ia-histogram-date-range/ia-histogram-date-range';
 import type { CollectionBrowser } from '../src/collection-browser';
 import '../src/collection-browser';
@@ -753,7 +757,7 @@ describe('Collection Browser', () => {
       ></collection-browser>`,
     );
 
-    el.baseQuery = 'error';
+    el.baseQuery = 'engine-error';
     await el.updateComplete;
     await el.initialSearchComplete;
 
@@ -776,7 +780,7 @@ describe('Collection Browser', () => {
       ></collection-browser>`,
     );
 
-    el.withinCollection = 'error';
+    el.withinCollection = 'engine-error';
     await el.updateComplete;
     await el.initialSearchComplete;
 
@@ -789,6 +793,77 @@ describe('Collection Browser', () => {
 
     expect(errorDetails).to.exist;
     expect(errorDetails.textContent).to.contain('foo');
+  });
+
+  const errorPlaceholderOf = (el: CollectionBrowser) =>
+    el.shadowRoot?.querySelector('empty-placeholder') as EmptyPlaceholder;
+
+  it('shows plain copy and a retry button with no details for a backend failure', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser
+        .searchService=${searchService}
+      ></collection-browser>`,
+    );
+
+    el.baseQuery = 'error';
+    await el.updateComplete;
+    await el.initialSearchComplete;
+    await el.updateComplete;
+
+    const shadow = errorPlaceholderOf(el).shadowRoot;
+    expect(shadow?.querySelector('[data-testid="error-service-text-msg"]')).to
+      .exist;
+    expect(shadow?.querySelector('[data-testid="error-retry-button"]')).to
+      .exist;
+    expect(shadow?.textContent).not.to.contain('foo');
+    expect(shadow?.textContent).not.to.contain('info@archive.org');
+  });
+
+  it('re-runs the search when retry is clicked', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser
+        .searchService=${searchService}
+      ></collection-browser>`,
+    );
+
+    el.baseQuery = 'error';
+    await el.updateComplete;
+    await el.initialSearchComplete;
+    await el.updateComplete;
+
+    searchService.searchParams = undefined;
+    const retryButton = errorPlaceholderOf(el).shadowRoot?.querySelector(
+      '[data-testid="error-retry-button"]',
+    ) as HTMLButtonElement;
+    retryButton.click();
+    await el.updateComplete;
+    await el.initialSearchComplete;
+
+    expect(
+      (searchService.searchParams as SearchParams | undefined)?.query,
+    ).to.equal('error');
+  });
+
+  it('keeps the query details and offers retry when the search engine rejects the query', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser
+        .searchService=${searchService}
+      ></collection-browser>`,
+    );
+
+    el.baseQuery = 'engine-error';
+    await el.updateComplete;
+    await el.initialSearchComplete;
+    await el.updateComplete;
+
+    const shadow = errorPlaceholderOf(el).shadowRoot;
+    expect(shadow?.querySelector('[data-testid="error-query-text-msg"]')).to
+      .exist;
+    expect(shadow?.querySelector('[data-testid="error-retry-button"]')).to
+      .exist;
   });
 
   it('reports malformed response errors to Sentry', async () => {
