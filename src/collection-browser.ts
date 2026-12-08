@@ -776,6 +776,10 @@ export class CollectionBrowser
     }
   }
 
+  private retrySearch(): void {
+    this.dataSource.handleQueryChange();
+  }
+
   /**
    * Template for the placeholder content to show when no results are available.
    */
@@ -786,6 +790,8 @@ export class CollectionBrowser
         ?isMobileView=${this.mobileView}
         ?isCollection=${!!this.withinCollection}
         .detailMessage=${this.dataSource.queryErrorMessage ?? ''}
+        ?serviceFailure=${this.dataSource.queryErrorIsServiceFailure}
+        @retryRequested=${this.retrySearch}
         .baseNavigationUrl=${this.baseNavigationUrl}
       ></empty-placeholder>
     `;

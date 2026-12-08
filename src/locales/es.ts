@@ -8,9 +8,6 @@ import { str } from '@lit/localize';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 export const templates = {
-  h13064d5156c615de: html`El motor de búsqueda encontró un error al cargar esta
-    colección. Si el problema continúa, avísanos en
-    <a href="mailto:info@archive.org">info@archive.org</a>.`,
   h920c92659184f0bc: html`El motor de búsqueda encontró un error, que puede
     tener que ver con tu búsqueda.
     <a
@@ -79,6 +76,7 @@ export const templates = {
   s4e1b7bc897f8c089: `Quitar elementos`,
   s4f11a5992a021fa2: `Filtrar por cadena`,
   s4f7142f34f35ed6d: `Inicia sesión para ver este elemento`,
+  s51d87677ac6e6569: `La búsqueda tiene problemas en este momento.`,
   s5523f131e71b785c: str`${0} exabytes`,
   s5643568b7c038f43: `Resultados de la búsqueda`,
   s576d4967e1ff7986: str`${0} bytes`,
@@ -157,6 +155,7 @@ export const templates = {
   saf30fc1eade20268: `Relevancia`,
   sb0ff4efb0328eb4b: `Detalles del error:`,
   sb200fe325d3e0ab3: `La opción de orden actual no tiene direcciones`,
+  sb215eac768cbb924: `El motor de búsqueda encontró un error al cargar esta colección.`,
   sb37c0f28ca696ddf: `Música de __QUERY`,
   sb3f922fbbc355ef7: `Creador`,
   sb5228c24c24cc18a: `Esta colección no contiene elementos que se puedan ver.`,
@@ -174,6 +173,8 @@ export const templates = {
   sc914626c031e3608: `Programas`,
   sca1a826088564455: `Resultados`,
   scc44d457ed96108c: `Visualizaciones totales`,
+  scd1dd6ff53d0d01a: `Intentar de nuevo`,
+  scd512dcb51f097b9: `Es un problema de nuestra parte, no de tu búsqueda.`,
   scff6c3b650f37317: `Elemento sin título`,
   sd01d6e9b9f301ee6: `Más...`,
   sd0b6082239185272: `Seleccionar todo`,
