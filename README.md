@@ -76,7 +76,15 @@ import { templates as app } from './app-es';
 export const templates = { ...collectionBrowser, ...app };
 ```
 
-The XLIFF in `xliff/` is where translations are edited. It isn't published.
+The XLIFF in `xliff/` is what the package builds from. It isn't published.
+
+### Weblate
+
+Translators work in Weblate (translate.archive.org, project `archiveorg`), not in this repo. Their copy lives in [archiveorg-i18n](https://github.com/internetarchive/archiveorg-i18n) under `collection-browser/<locale>.xlf`.
+
+- **Source strings go out on merge to `main`.** The `i18n-source-sync` workflow runs `pnpm run i18n:sync`. It adds new strings to archiveorg-i18n, updates changed ones and removes deleted ones, and leaves existing translations alone. Run it with `I18N_SYNC_DRY_RUN=1` to see what it would push. It needs the `I18N_REPO_TOKEN` secret.
+- **Translations come back before a release.** Run the `i18n-pull` workflow, or `pnpm run i18n:pull` locally, and review the PR. Every file is checked first (valid XLIFF, same placeholders as the source, no markup). A locale that fails keeps the committed file, and so does any failure to reach archiveorg-i18n, so the xliff in this repo always works on its own. `pnpm run i18n:pull -- <branch-or-sha> --strict` pulls a specific ref and fails if a locale was skipped.
+- **Adding a language** means adding it to `targetLocales` in `lit-localize.json` and committing its `.xlf` to archiveorg-i18n.
 
 ## Tooling configs
 
