@@ -1,806 +1,806 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-<file target-language="fr" source-language="en" original="lit-localize-inputs" datatype="plaintext">
-<body>
-<trans-unit id="sa8beb6b1182241ac">
-  <source>Filters</source>
-<target state="needs-review-translation">Filtres</target>
-</trans-unit>
-<trans-unit id="s890e983a7be64da4">
-  <source>Result</source>
-<target state="needs-review-translation">Résultat</target>
-</trans-unit>
-<trans-unit id="sca1a826088564455">
-  <source>Results</source>
-<target state="needs-review-translation">Résultats</target>
-</trans-unit>
-<trans-unit id="s9cfa7823fc62aba3">
-  <source>Searching…</source>
-<target state="needs-review-translation">Recherche en cours…</target>
-</trans-unit>
-<trans-unit id="s5643568b7c038f43">
-  <source>Search results</source>
-<target state="needs-review-translation">Résultats de recherche</target>
-</trans-unit>
-<trans-unit id="sfc4264fee3bf9b72">
-  <source>Blurring</source>
-<target state="needs-review-translation">Floutage</target>
-</trans-unit>
-<trans-unit id="s4f11a5992a021fa2">
-  <source>Filter by Network</source>
-<target state="needs-review-translation">Filtrer par chaîne</target>
-</trans-unit>
-<trans-unit id="sa508c606cd13dcc5">
-  <source>Filter by Show</source>
-<target state="needs-review-translation">Filtrer par émission</target>
-</trans-unit>
-<trans-unit id="s322628256693c6d8">
-  <source>Unable to fetch options, try again later</source>
-<target state="needs-review-translation">Impossible de charger les options, réessayez plus tard</target>
-</trans-unit>
-<trans-unit id="s77fd410a7f33bb55">
-  <source>Facets are temporarily unavailable.</source>
-<target state="needs-review-translation">Les filtres sont temporairement indisponibles.</target>
-</trans-unit>
-<trans-unit id="s8cda828dac449ea5">
-  <source>Clear all</source>
-<target state="needs-review-translation">Tout effacer</target>
-</trans-unit>
-<trans-unit id="s078f25f106da59fe">
-  <source>Clear all filters</source>
-<target state="needs-review-translation">Effacer tous les filtres</target>
-</trans-unit>
-<trans-unit id="se1c1137c3638e1eb">
-  <source>Date Published</source>
-<target state="needs-review-translation">Date de publication</target>
-</trans-unit>
-<trans-unit id="s471bd7615c164fb6">
-  <source>Year Published</source>
-<target state="needs-review-translation">Année de publication</target>
-</trans-unit>
-<trans-unit id="sd1d0f1053fc888f0">
-  <source>range filter</source>
-<target state="needs-review-translation">filtre de plage</target>
-</trans-unit>
-<trans-unit id="s60ca4026935af5bd">
-  <source>Part Of</source>
-<target state="needs-review-translation">Fait partie de</target>
-</trans-unit>
-<trans-unit id="sd58c6c0227ea9fc3">
-  <source>Select a date range</source>
-<target state="needs-review-translation">Sélectionner une plage de dates</target>
-</trans-unit>
-<trans-unit id="s99181a7e454a7a81">
-  <source>Expand date histogram</source>
-<target state="needs-review-translation">Développer l’histogramme des dates</target>
-</trans-unit>
-<trans-unit id="s321d1672949e1c4c">
-  <source>filters</source>
-<target state="needs-review-translation">filtres</target>
-</trans-unit>
-<trans-unit id="sd01d6e9b9f301ee6">
-  <source>More...</source>
-<target state="needs-review-translation">Plus…</target>
-</trans-unit>
-<trans-unit id="sf40c9c2d1e9606c6">
-  <source>Select filters</source>
-<target state="needs-review-translation">Sélectionner des filtres</target>
-</trans-unit>
-<trans-unit id="s640f3c29000a4c59">
-  <source>Show all <x id="0" equiv-text="${groupPluralTitle}"/></source>
-<target state="needs-review-translation">Tout afficher : <x id="0" equiv-text="${groupPluralTitle}"/></target>
-</trans-unit>
-<trans-unit id="s4a8d47364336fa6e">
-  <source>Only show <x id="0" equiv-text="${titleText}"/></source>
-<target state="needs-review-translation">Afficher uniquement : <x id="0" equiv-text="${titleText}"/></target>
-</trans-unit>
-<trans-unit id="s9027f0f301703c8b">
-  <source>Hide <x id="0" equiv-text="${titleText}"/></source>
-<target state="needs-review-translation">Masquer : <x id="0" equiv-text="${titleText}"/></target>
-</trans-unit>
-<trans-unit id="see0d40a42ac78160">
-  <source>Unhide <x id="0" equiv-text="${titleText}"/></source>
-<target state="needs-review-translation">Ne plus masquer : <x id="0" equiv-text="${titleText}"/></target>
-</trans-unit>
-<trans-unit id="sd8c92230dc431a1b">
-  <source><x id="0" equiv-text="${titleText}"/>, <x id="1" equiv-text="${new Intl.NumberFormat(getLocale()).format(bucket.count)}"/> results</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${titleText}"/>, <x id="1" equiv-text="${new Intl.NumberFormat(getLocale()).format(bucket.count)}"/> résultats</target>
-</trans-unit>
-<trans-unit id="sd733957613ccaa59">
-  <source><x id="0" equiv-text="${facetTitles[this.facetKey]}"/> values</source>
-<target state="needs-review-translation">Valeurs de <x id="0" equiv-text="${facetTitles[this.facetKey]}"/></target>
-</trans-unit>
-<trans-unit id="s320992e58900cc86">
-  <source>Selected <x id="0" equiv-text="${valuesName}"/></source>
-<target state="needs-review-translation"><x id="0" equiv-text="${valuesName}"/> sélectionnés</target>
-</trans-unit>
-<trans-unit id="s879330fe73e46610">
-  <source>Deselect <x id="0" equiv-text="${text}"/></source>
-<target state="needs-review-translation">Désélectionner <x id="0" equiv-text="${text}"/></target>
-</trans-unit>
-<trans-unit id="s1895d4e46cff35f9">
-  <source>Hidden:</source>
-<target state="needs-review-translation">Masqués :</target>
-</trans-unit>
-<trans-unit id="s2805bb246d30384a">
-  <source>Selected:</source>
-<target state="needs-review-translation">Sélectionnés :</target>
-</trans-unit>
-<trans-unit id="s355c4153fe27a589">
-  <source>No matching values found.</source>
-<target state="needs-review-translation">Aucune valeur correspondante.</target>
-</trans-unit>
-<trans-unit id="s76f86c7568d51abc">
-  <source>Sorry, these values couldn’t be loaded. Please try again later.</source>
-<target state="needs-review-translation">Désolé, ces valeurs n’ont pas pu être chargées. Veuillez réessayer plus tard.</target>
-</trans-unit>
-<trans-unit id="s2ceb11be2290bb1b">
-  <source>Cancel</source>
-<target state="needs-review-translation">Annuler</target>
-</trans-unit>
-<trans-unit id="sd574f2d5de170480">
-  <source>Apply filters</source>
-<target state="needs-review-translation">Appliquer les filtres</target>
-</trans-unit>
-<trans-unit id="s4c1025a7d399cd6b">
-  <source>More facets for:</source>
-<target state="needs-review-translation">Plus de filtres pour :</target>
-</trans-unit>
-<trans-unit id="s9b288e9b7f945b0c">
-  <source>Sort by:</source>
-<target state="needs-review-translation">Trier par :</target>
-</trans-unit>
-<trans-unit id="s71a5c9f4b68ef4d4">
-  <source>Count</source>
-<target state="needs-review-translation">Nombre</target>
-</trans-unit>
-<trans-unit id="sc32bb2e1a8047c9a">
-  <source>Filter by:</source>
-<target state="needs-review-translation">Filtrer par :</target>
-</trans-unit>
-<trans-unit id="s10badbbb7458756b">
-  <source>Search <x id="0" equiv-text="${valuesName}"/>…</source>
-<target state="needs-review-translation">Rechercher dans <x id="0" equiv-text="${valuesName}"/>…</target>
-</trans-unit>
-<trans-unit id="sdf6c22ec03252c91">
-  <source>Filter <x id="0" equiv-text="${valuesName}"/></source>
-<target state="needs-review-translation">Filtrer <x id="0" equiv-text="${valuesName}"/></target>
-</trans-unit>
-<trans-unit id="s22759aae8f547d20">
-  <source>Clear filter</source>
-<target state="needs-review-translation">Effacer le filtre</target>
-</trans-unit>
-<trans-unit id="s01a8d1dbd588ac19">
-  <source>Show previous page of values</source>
-<target state="needs-review-translation">Afficher la page précédente de valeurs</target>
-</trans-unit>
-<trans-unit id="s16a6528db8e36fe5">
-  <source>Show next page of values</source>
-<target state="needs-review-translation">Afficher la page suivante de valeurs</target>
-</trans-unit>
-<trans-unit id="sfcc069f51592918b">
-  <source>Films by __QUERY</source>
-<target state="needs-review-translation">Films de __QUERY</target>
-</trans-unit>
-<trans-unit id="s8c6eb24d88673ed6">
-  <source>Writing by __QUERY</source>
-<target state="needs-review-translation">Écrits de __QUERY</target>
-</trans-unit>
-<trans-unit id="s3297cc6f08d7b40a">
-  <source>Images by __QUERY</source>
-<target state="needs-review-translation">Images de __QUERY</target>
-</trans-unit>
-<trans-unit id="sb37c0f28ca696ddf">
-  <source>Music by __QUERY</source>
-<target state="needs-review-translation">Musique de __QUERY</target>
-</trans-unit>
-<trans-unit id="s8fd53d9e642d729c">
-  <source>Hide filters pane</source>
-<target state="needs-review-translation">Masquer le volet des filtres</target>
-</trans-unit>
-<trans-unit id="s26a52753e6884683">
-  <source>Show filters pane</source>
-<target state="needs-review-translation">Afficher le volet des filtres</target>
-</trans-unit>
-<trans-unit id="sa4610b7e117b7870">
-  <source>To begin searching, enter a search term in the box above and hit "Go".</source>
-<target state="needs-review-translation">Pour lancer une recherche, saisissez un terme dans la zone ci-dessus et cliquez sur « Go ».</target>
-</trans-unit>
-<trans-unit id="sab1e212a875eb996">
-  <source>Your search did not match any items in the Archive. Try different keywords or a more general search.</source>
-<target state="needs-review-translation">Votre recherche ne correspond à aucun élément de l’Archive. Essayez d’autres mots-clés ou une recherche plus générale.</target>
-</trans-unit>
-<trans-unit id="s08118dc8355966af">
-  <source>Your search did not match any items in this collection. Try different keywords or a more general search.</source>
-<target state="needs-review-translation">Votre recherche ne correspond à aucun élément de cette collection. Essayez d’autres mots-clés ou une recherche plus générale.</target>
-</trans-unit>
-<trans-unit id="sb5228c24c24cc18a">
-  <source>This collection contains no viewable items.</source>
-<target state="needs-review-translation">Cette collection ne contient aucun élément consultable.</target>
-</trans-unit>
-<trans-unit id="h920c92659184f0bc">
-  <source>The search engine encountered an error, which might be related to your
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file target-language="fr" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+    <body>
+      <trans-unit id="sa8beb6b1182241ac" xml:space="preserve">
+        <source>Filters</source>
+        <target state="needs-review-translation">Filtres</target>
+      </trans-unit>
+      <trans-unit id="s890e983a7be64da4" xml:space="preserve">
+        <source>Result</source>
+        <target state="needs-review-translation">Résultat</target>
+      </trans-unit>
+      <trans-unit id="sca1a826088564455" xml:space="preserve">
+        <source>Results</source>
+        <target state="needs-review-translation">Résultats</target>
+      </trans-unit>
+      <trans-unit id="s9cfa7823fc62aba3" xml:space="preserve">
+        <source>Searching…</source>
+        <target state="needs-review-translation">Recherche en cours…</target>
+      </trans-unit>
+      <trans-unit id="s5643568b7c038f43" xml:space="preserve">
+        <source>Search results</source>
+        <target state="needs-review-translation">Résultats de recherche</target>
+      </trans-unit>
+      <trans-unit id="sfc4264fee3bf9b72" xml:space="preserve">
+        <source>Blurring</source>
+        <target state="needs-review-translation">Floutage</target>
+      </trans-unit>
+      <trans-unit id="s4f11a5992a021fa2" xml:space="preserve">
+        <source>Filter by Network</source>
+        <target state="needs-review-translation">Filtrer par chaîne</target>
+      </trans-unit>
+      <trans-unit id="sa508c606cd13dcc5" xml:space="preserve">
+        <source>Filter by Show</source>
+        <target state="needs-review-translation">Filtrer par émission</target>
+      </trans-unit>
+      <trans-unit id="s322628256693c6d8" xml:space="preserve">
+        <source>Unable to fetch options, try again later</source>
+        <target state="needs-review-translation">Impossible de charger les options, réessayez plus tard</target>
+      </trans-unit>
+      <trans-unit id="s77fd410a7f33bb55" xml:space="preserve">
+        <source>Facets are temporarily unavailable.</source>
+        <target state="needs-review-translation">Les filtres sont temporairement indisponibles.</target>
+      </trans-unit>
+      <trans-unit id="s8cda828dac449ea5" xml:space="preserve">
+        <source>Clear all</source>
+        <target state="needs-review-translation">Tout effacer</target>
+      </trans-unit>
+      <trans-unit id="s078f25f106da59fe" xml:space="preserve">
+        <source>Clear all filters</source>
+        <target state="needs-review-translation">Effacer tous les filtres</target>
+      </trans-unit>
+      <trans-unit id="se1c1137c3638e1eb" xml:space="preserve">
+        <source>Date Published</source>
+        <target state="needs-review-translation">Date de publication</target>
+      </trans-unit>
+      <trans-unit id="s471bd7615c164fb6" xml:space="preserve">
+        <source>Year Published</source>
+        <target state="needs-review-translation">Année de publication</target>
+      </trans-unit>
+      <trans-unit id="sd1d0f1053fc888f0" xml:space="preserve">
+        <source>range filter</source>
+        <target state="needs-review-translation">filtre de plage</target>
+      </trans-unit>
+      <trans-unit id="s60ca4026935af5bd" xml:space="preserve">
+        <source>Part Of</source>
+        <target state="needs-review-translation">Fait partie de</target>
+      </trans-unit>
+      <trans-unit id="sd58c6c0227ea9fc3" xml:space="preserve">
+        <source>Select a date range</source>
+        <target state="needs-review-translation">Sélectionner une plage de dates</target>
+      </trans-unit>
+      <trans-unit id="s99181a7e454a7a81" xml:space="preserve">
+        <source>Expand date histogram</source>
+        <target state="needs-review-translation">Développer l’histogramme des dates</target>
+      </trans-unit>
+      <trans-unit id="s321d1672949e1c4c" xml:space="preserve">
+        <source>filters</source>
+        <target state="needs-review-translation">filtres</target>
+      </trans-unit>
+      <trans-unit id="sd01d6e9b9f301ee6" xml:space="preserve">
+        <source>More...</source>
+        <target state="needs-review-translation">Plus…</target>
+      </trans-unit>
+      <trans-unit id="sf40c9c2d1e9606c6" xml:space="preserve">
+        <source>Select filters</source>
+        <target state="needs-review-translation">Sélectionner des filtres</target>
+      </trans-unit>
+      <trans-unit id="s640f3c29000a4c59" xml:space="preserve">
+        <source>Show all <x id="0" equiv-text="${groupPluralTitle}"/></source>
+        <target state="needs-review-translation">Tout afficher : <x id="0" equiv-text="${groupPluralTitle}"/></target>
+      </trans-unit>
+      <trans-unit id="s4a8d47364336fa6e" xml:space="preserve">
+        <source>Only show <x id="0" equiv-text="${titleText}"/></source>
+        <target state="needs-review-translation">Afficher uniquement : <x id="0" equiv-text="${titleText}"/></target>
+      </trans-unit>
+      <trans-unit id="s9027f0f301703c8b" xml:space="preserve">
+        <source>Hide <x id="0" equiv-text="${titleText}"/></source>
+        <target state="needs-review-translation">Masquer : <x id="0" equiv-text="${titleText}"/></target>
+      </trans-unit>
+      <trans-unit id="see0d40a42ac78160" xml:space="preserve">
+        <source>Unhide <x id="0" equiv-text="${titleText}"/></source>
+        <target state="needs-review-translation">Ne plus masquer : <x id="0" equiv-text="${titleText}"/></target>
+      </trans-unit>
+      <trans-unit id="sd8c92230dc431a1b" xml:space="preserve">
+        <source><x id="0" equiv-text="${titleText}"/>, <x id="1" equiv-text="${new Intl.NumberFormat(getLocale()).format(bucket.count)}"/> results</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${titleText}"/>, <x id="1" equiv-text="${new Intl.NumberFormat(getLocale()).format(bucket.count)}"/> résultats</target>
+      </trans-unit>
+      <trans-unit id="sd733957613ccaa59" xml:space="preserve">
+        <source><x id="0" equiv-text="${facetTitles[this.facetKey]}"/> values</source>
+        <target state="needs-review-translation">Valeurs de <x id="0" equiv-text="${facetTitles[this.facetKey]}"/></target>
+      </trans-unit>
+      <trans-unit id="s320992e58900cc86" xml:space="preserve">
+        <source>Selected <x id="0" equiv-text="${valuesName}"/></source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${valuesName}"/> sélectionnés</target>
+      </trans-unit>
+      <trans-unit id="s879330fe73e46610" xml:space="preserve">
+        <source>Deselect <x id="0" equiv-text="${text}"/></source>
+        <target state="needs-review-translation">Désélectionner <x id="0" equiv-text="${text}"/></target>
+      </trans-unit>
+      <trans-unit id="s1895d4e46cff35f9" xml:space="preserve">
+        <source>Hidden:</source>
+        <target state="needs-review-translation">Masqués :</target>
+      </trans-unit>
+      <trans-unit id="s2805bb246d30384a" xml:space="preserve">
+        <source>Selected:</source>
+        <target state="needs-review-translation">Sélectionnés :</target>
+      </trans-unit>
+      <trans-unit id="s355c4153fe27a589" xml:space="preserve">
+        <source>No matching values found.</source>
+        <target state="needs-review-translation">Aucune valeur correspondante.</target>
+      </trans-unit>
+      <trans-unit id="s76f86c7568d51abc" xml:space="preserve">
+        <source>Sorry, these values couldn’t be loaded. Please try again later.</source>
+        <target state="needs-review-translation">Désolé, ces valeurs n’ont pas pu être chargées. Veuillez réessayer plus tard.</target>
+      </trans-unit>
+      <trans-unit id="s2ceb11be2290bb1b" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="needs-review-translation">Annuler</target>
+      </trans-unit>
+      <trans-unit id="sd574f2d5de170480" xml:space="preserve">
+        <source>Apply filters</source>
+        <target state="needs-review-translation">Appliquer les filtres</target>
+      </trans-unit>
+      <trans-unit id="s4c1025a7d399cd6b" xml:space="preserve">
+        <source>More facets for:</source>
+        <target state="needs-review-translation">Plus de filtres pour :</target>
+      </trans-unit>
+      <trans-unit id="s9b288e9b7f945b0c" xml:space="preserve">
+        <source>Sort by:</source>
+        <target state="needs-review-translation">Trier par :</target>
+      </trans-unit>
+      <trans-unit id="s71a5c9f4b68ef4d4" xml:space="preserve">
+        <source>Count</source>
+        <target state="needs-review-translation">Nombre</target>
+      </trans-unit>
+      <trans-unit id="sc32bb2e1a8047c9a" xml:space="preserve">
+        <source>Filter by:</source>
+        <target state="needs-review-translation">Filtrer par :</target>
+      </trans-unit>
+      <trans-unit id="s10badbbb7458756b" xml:space="preserve">
+        <source>Search <x id="0" equiv-text="${valuesName}"/>…</source>
+        <target state="needs-review-translation">Rechercher dans <x id="0" equiv-text="${valuesName}"/>…</target>
+      </trans-unit>
+      <trans-unit id="sdf6c22ec03252c91" xml:space="preserve">
+        <source>Filter <x id="0" equiv-text="${valuesName}"/></source>
+        <target state="needs-review-translation">Filtrer <x id="0" equiv-text="${valuesName}"/></target>
+      </trans-unit>
+      <trans-unit id="s22759aae8f547d20" xml:space="preserve">
+        <source>Clear filter</source>
+        <target state="needs-review-translation">Effacer le filtre</target>
+      </trans-unit>
+      <trans-unit id="s01a8d1dbd588ac19" xml:space="preserve">
+        <source>Show previous page of values</source>
+        <target state="needs-review-translation">Afficher la page précédente de valeurs</target>
+      </trans-unit>
+      <trans-unit id="s16a6528db8e36fe5" xml:space="preserve">
+        <source>Show next page of values</source>
+        <target state="needs-review-translation">Afficher la page suivante de valeurs</target>
+      </trans-unit>
+      <trans-unit id="sfcc069f51592918b" xml:space="preserve">
+        <source>Films by __QUERY</source>
+        <target state="needs-review-translation">Films de __QUERY</target>
+      </trans-unit>
+      <trans-unit id="s8c6eb24d88673ed6" xml:space="preserve">
+        <source>Writing by __QUERY</source>
+        <target state="needs-review-translation">Écrits de __QUERY</target>
+      </trans-unit>
+      <trans-unit id="s3297cc6f08d7b40a" xml:space="preserve">
+        <source>Images by __QUERY</source>
+        <target state="needs-review-translation">Images de __QUERY</target>
+      </trans-unit>
+      <trans-unit id="sb37c0f28ca696ddf" xml:space="preserve">
+        <source>Music by __QUERY</source>
+        <target state="needs-review-translation">Musique de __QUERY</target>
+      </trans-unit>
+      <trans-unit id="s8fd53d9e642d729c" xml:space="preserve">
+        <source>Hide filters pane</source>
+        <target state="needs-review-translation">Masquer le volet des filtres</target>
+      </trans-unit>
+      <trans-unit id="s26a52753e6884683" xml:space="preserve">
+        <source>Show filters pane</source>
+        <target state="needs-review-translation">Afficher le volet des filtres</target>
+      </trans-unit>
+      <trans-unit id="sa4610b7e117b7870" xml:space="preserve">
+        <source>To begin searching, enter a search term in the box above and hit "Go".</source>
+        <target state="needs-review-translation">Pour lancer une recherche, saisissez un terme dans la zone ci-dessus et cliquez sur « Go ».</target>
+      </trans-unit>
+      <trans-unit id="sab1e212a875eb996" xml:space="preserve">
+        <source>Your search did not match any items in the Archive. Try different keywords or a more general search.</source>
+        <target state="needs-review-translation">Votre recherche ne correspond à aucun élément de l’Archive. Essayez d’autres mots-clés ou une recherche plus générale.</target>
+      </trans-unit>
+      <trans-unit id="s08118dc8355966af" xml:space="preserve">
+        <source>Your search did not match any items in this collection. Try different keywords or a more general search.</source>
+        <target state="needs-review-translation">Votre recherche ne correspond à aucun élément de cette collection. Essayez d’autres mots-clés ou une recherche plus générale.</target>
+      </trans-unit>
+      <trans-unit id="sb5228c24c24cc18a" xml:space="preserve">
+        <source>This collection contains no viewable items.</source>
+        <target state="needs-review-translation">Cette collection ne contient aucun élément consultable.</target>
+      </trans-unit>
+      <trans-unit id="h920c92659184f0bc" xml:space="preserve">
+        <source>The search engine encountered an error, which might be related to your
       search query.
       <x id="0" equiv-text="&lt;a href=&quot;https://help.archive.org/help/search-building-powerful-complex-queries/&quot;&gt;"/>
         Tips for constructing search queries.
       <x id="1" equiv-text="&lt;/a&gt; "/></source>
-<target state="needs-review-translation">Le moteur de recherche a rencontré une erreur, peut-être liée à votre recherche. <x id="0" equiv-text="&lt;a href=&quot;https://help.archive.org/help/search-building-powerful-complex-queries/&quot;&gt;"/> Conseils pour formuler des recherches. <x id="1" equiv-text="&lt;/a&gt; "/></target>
-</trans-unit>
-<trans-unit id="h13064d5156c615de">
-  <source>The search engine encountered an error while loading this collection.
+        <target state="needs-review-translation">Le moteur de recherche a rencontré une erreur, peut-être liée à votre recherche. <x id="0" equiv-text="&lt;a href=&quot;https://help.archive.org/help/search-building-powerful-complex-queries/&quot;&gt;"/> Conseils pour formuler des recherches. <x id="1" equiv-text="&lt;/a&gt; "/></target>
+      </trans-unit>
+      <trans-unit id="h13064d5156c615de" xml:space="preserve">
+        <source>The search engine encountered an error while loading this collection.
       If the problem persists, please let us know at
       <x id="0" equiv-text="&lt;a href=&quot;mailto:info@archive.org&quot;&gt;"/>info@archive.org<x id="1" equiv-text="&lt;/a&gt;"/>.</source>
-<target state="needs-review-translation">Le moteur de recherche a rencontré une erreur lors du chargement de cette collection. Si le problème persiste, écrivez-nous à <x id="0" equiv-text="&lt;a href=&quot;mailto:info@archive.org&quot;&gt;"/>info@archive.org<x id="1" equiv-text="&lt;/a&gt;"/>.</target>
-</trans-unit>
-<trans-unit id="sb0ff4efb0328eb4b">
-  <source>Error details:</source>
-<target state="needs-review-translation">Détails de l’erreur :</target>
-</trans-unit>
-<trans-unit id="s10c473ba9d85039c">
-  <source>Apply date range</source>
-<target state="needs-review-translation">Appliquer la plage de dates</target>
-</trans-unit>
-<trans-unit id="s04a2e4a6caf07c66">
-  <source>Select items to remove</source>
-<target state="needs-review-translation">Sélectionner les éléments à retirer</target>
-</trans-unit>
-<trans-unit id="sb58c82618718d16e">
-  <source>Remove selected items</source>
-<target state="needs-review-translation">Retirer les éléments sélectionnés</target>
-</trans-unit>
-<trans-unit id="s350e83d078cf47d6">
-  <source>Item Manager the items</source>
-<target state="needs-review-translation">Gérer les éléments dans Item Manager</target>
-</trans-unit>
-<trans-unit id="sd0b6082239185272">
-  <source>Select all</source>
-<target state="needs-review-translation">Tout sélectionner</target>
-</trans-unit>
-<trans-unit id="s03c4a59d394f8285">
-  <source>Unselect all</source>
-<target state="needs-review-translation">Tout désélectionner</target>
-</trans-unit>
-<trans-unit id="s675ca32d5ae11dcc">
-  <source>Note: It may take a few minutes for these items to stop appearing in your uploads list.</source>
-<target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que ces éléments disparaissent de votre liste de téléversements.</target>
-</trans-unit>
-<trans-unit id="se1dd81cd767b2b98">
-  <source>Note: It may take a few minutes for this item to stop appearing in your uploads list.</source>
-<target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que cet élément disparaisse de votre liste de téléversements.</target>
-</trans-unit>
-<trans-unit id="s3659ff5488b62143">
-  <source>Note: It may take a few minutes for these items to stop appearing in your web archives list.</source>
-<target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que ces éléments disparaissent de votre liste d’archives web.</target>
-</trans-unit>
-<trans-unit id="s6e42e5e330244f67">
-  <source>Note: It may take a few minutes for this item to stop appearing in your web archives list.</source>
-<target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que cet élément disparaisse de votre liste d’archives web.</target>
-</trans-unit>
-<trans-unit id="s583ff43301fa7817">
-  <source>Note: It may take a few minutes for these items to stop appearing in your favorites list.</source>
-<target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que ces éléments disparaissent de votre liste de favoris.</target>
-</trans-unit>
-<trans-unit id="s7abf4f48abeedddb">
-  <source>Note: It may take a few minutes for this item to stop appearing in your favorites list.</source>
-<target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que cet élément disparaisse de votre liste de favoris.</target>
-</trans-unit>
-<trans-unit id="sd2dc41d0d42a188b">
-  <source>Are you sure you want to remove these items?</source>
-<target state="needs-review-translation">Voulez-vous vraiment retirer ces éléments ?</target>
-</trans-unit>
-<trans-unit id="sc81c9ceea4c97767">
-  <source>Removing selected items...</source>
-<target state="needs-review-translation">Retrait des éléments sélectionnés...</target>
-</trans-unit>
-<trans-unit id="s2037bf213b8e419b">
-  <source>Error: unable to remove items</source>
-<target state="needs-review-translation">Erreur : impossible de retirer les éléments</target>
-</trans-unit>
-<trans-unit id="se9ab756faba48167">
-  <source>An error occurred while removing items. Please try again in a few minutes.</source>
-<target state="needs-review-translation">Une erreur s’est produite lors du retrait des éléments. Veuillez réessayer dans quelques minutes.</target>
-</trans-unit>
-<trans-unit id="s4e1b7bc897f8c089">
-  <source>Remove items</source>
-<target state="needs-review-translation">Retirer les éléments</target>
-</trans-unit>
-<trans-unit id="s846b3790b6e25c1c">
-  <source>Account</source>
-<target state="needs-review-translation">Compte</target>
-</trans-unit>
-<trans-unit id="s08e6bd98452e6bb9">
-  <source>Audio</source>
-<target state="needs-review-translation">Audio</target>
-</trans-unit>
-<trans-unit id="sac8256732f2ee1e5">
-  <source>Data</source>
-<target state="needs-review-translation">Données</target>
-</trans-unit>
-<trans-unit id="sd6ac8009a2a7effb">
-  <source>E-tree</source>
-<target state="needs-review-translation">E-tree</target>
-</trans-unit>
-<trans-unit id="sd1f81a84eeb7c29b">
-  <source>Film</source>
-<target state="needs-review-translation">Film</target>
-</trans-unit>
-<trans-unit id="s3d93f9ea0c5a13fa">
-  <source>Image</source>
-<target state="needs-review-translation">Image</target>
-</trans-unit>
-<trans-unit id="se35de1f96af7ec6f">
-  <source>Movie</source>
-<target state="needs-review-translation">Film</target>
-</trans-unit>
-<trans-unit id="s47d3bb78437e7f74">
-  <source>Radio</source>
-<target state="needs-review-translation">Radio</target>
-</trans-unit>
-<trans-unit id="sfec0c302ab140e30">
-  <source>Software</source>
-<target state="needs-review-translation">Logiciel</target>
-</trans-unit>
-<trans-unit id="s2492f5fb1b05b45e">
-  <source>Text</source>
-<target state="needs-review-translation">Texte</target>
-</trans-unit>
-<trans-unit id="s09352207b5c76b6f">
-  <source>TV</source>
-<target state="needs-review-translation">TV</target>
-</trans-unit>
-<trans-unit id="sa052f7f79d739859">
-  <source>TV Political Ad</source>
-<target state="needs-review-translation">Publicité politique TV</target>
-</trans-unit>
-<trans-unit id="sa471309f46635717">
-  <source>TV Fact Check</source>
-<target state="needs-review-translation">Vérification des faits TV</target>
-</trans-unit>
-<trans-unit id="s7da36f2d9999ec0f">
-  <source>TV Quote</source>
-<target state="needs-review-translation">Citation TV</target>
-</trans-unit>
-<trans-unit id="s85186a61e0d55bac">
-  <source>Video</source>
-<target state="needs-review-translation">Vidéo</target>
-</trans-unit>
-<trans-unit id="s74aa0119e62b2b51">
-  <source>Web</source>
-<target state="needs-review-translation">Web</target>
-</trans-unit>
-<trans-unit id="s5d929ff1619ac0c9">
-  <source>Search</source>
-<target state="needs-review-translation">Rechercher</target>
-</trans-unit>
-<trans-unit id="s4f7142f34f35ed6d">
-  <source>Log in to view this item</source>
-<target state="needs-review-translation">Connectez-vous pour voir cet élément</target>
-</trans-unit>
-<trans-unit id="sa731b8677f830182">
-  <source>Content may be inappropriate</source>
-<target state="needs-review-translation">Le contenu peut être inapproprié</target>
-</trans-unit>
-<trans-unit id="saf30fc1eade20268">
-  <source>Relevance</source>
-<target state="needs-review-translation">Pertinence</target>
-</trans-unit>
-<trans-unit id="scc44d457ed96108c">
-  <source>All-time views</source>
-<target state="needs-review-translation">Vues, tous temps</target>
-</trans-unit>
-<trans-unit id="s8ef9b6c2af31a130">
-  <source>Weekly views</source>
-<target state="needs-review-translation">Vues hebdomadaires</target>
-</trans-unit>
-<trans-unit id="s99f110d27e30b289">
-  <source>Title</source>
-<target state="needs-review-translation">Titre</target>
-</trans-unit>
-<trans-unit id="s8b153325befe824b">
-  <source>Date published</source>
-<target state="needs-review-translation">Date de publication</target>
-</trans-unit>
-<trans-unit id="s6b35590c360852a5">
-  <source>Date archived</source>
-<target state="needs-review-translation">Date d’archivage</target>
-</trans-unit>
-<trans-unit id="s1b6ac21f2337d642">
-  <source>Date reviewed</source>
-<target state="needs-review-translation">Date de critique</target>
-</trans-unit>
-<trans-unit id="s621283dc7bb413cf">
-  <source>Date added</source>
-<target state="needs-review-translation">Date d’ajout</target>
-</trans-unit>
-<trans-unit id="sa666712981e141a5">
-  <source>Date favorited</source>
-<target state="needs-review-translation">Date de mise en favori</target>
-</trans-unit>
-<trans-unit id="sb3f922fbbc355ef7">
-  <source>Creator</source>
-<target state="needs-review-translation">Créateur</target>
-</trans-unit>
-<trans-unit id="sbbc53e0e54d7946f">
-  <source>Subject</source>
-<target state="needs-review-translation">Sujet</target>
-</trans-unit>
-<trans-unit id="sbea4e386905763f6">
-  <source>Availability</source>
-<target state="needs-review-translation">Disponibilité</target>
-</trans-unit>
-<trans-unit id="s0864063d5cb2f8f1">
-  <source>Media Type</source>
-<target state="needs-review-translation">Type de média</target>
-</trans-unit>
-<trans-unit id="sefcf950b3cc4fc3b">
-  <source>Language</source>
-<target state="needs-review-translation">Langue</target>
-</trans-unit>
-<trans-unit id="sa7eea45fe1e4d231">
-  <source>Collection</source>
-<target state="needs-review-translation">Collection</target>
-</trans-unit>
-<trans-unit id="sa6f2645578b2d2bc">
-  <source>Year</source>
-<target state="needs-review-translation">Année</target>
-</trans-unit>
-<trans-unit id="s9dc9dd05aab83a09">
-  <source>Clip Type</source>
-<target state="needs-review-translation">Type d’extrait</target>
-</trans-unit>
-<trans-unit id="s7cd7aa6578a69dab">
-  <source>Program</source>
-<target state="needs-review-translation">Émission</target>
-</trans-unit>
-<trans-unit id="s40d76f1f51639ec0">
-  <source>Person</source>
-<target state="needs-review-translation">Personne</target>
-</trans-unit>
-<trans-unit id="s963a29c7019722e9">
-  <source>Sponsor</source>
-<target state="needs-review-translation">Parrain</target>
-</trans-unit>
-<trans-unit id="se7bc8e5a2a50ab94">
-  <source>Subjects</source>
-<target state="needs-review-translation">Sujets</target>
-</trans-unit>
-<trans-unit id="sf4ef1c44841c44e6">
-  <source>Media Types</source>
-<target state="needs-review-translation">Types de média</target>
-</trans-unit>
-<trans-unit id="s42b68a1842b8ae58">
-  <source>Languages</source>
-<target state="needs-review-translation">Langues</target>
-</trans-unit>
-<trans-unit id="s05b4f5c0ceaf9a4c">
-  <source>Creators</source>
-<target state="needs-review-translation">Créateurs</target>
-</trans-unit>
-<trans-unit id="s3f5390ecd7d14626">
-  <source>Collections</source>
-<target state="needs-review-translation">Collections</target>
-</trans-unit>
-<trans-unit id="s60b34c3c17dc35bd">
-  <source>Years</source>
-<target state="needs-review-translation">Années</target>
-</trans-unit>
-<trans-unit id="sd63d0aa1170b5d4e">
-  <source>Clip Types</source>
-<target state="needs-review-translation">Types d’extrait</target>
-</trans-unit>
-<trans-unit id="sc914626c031e3608">
-  <source>Programs</source>
-<target state="needs-review-translation">Émissions</target>
-</trans-unit>
-<trans-unit id="s4854cd48f30ff8ee">
-  <source>People</source>
-<target state="needs-review-translation">Personnes</target>
-</trans-unit>
-<trans-unit id="sdbf79727b3cfcbae">
-  <source>Sponsors</source>
-<target state="needs-review-translation">Parrains</target>
-</trans-unit>
-<trans-unit id="sc1a39f411862864b">
-  <source>Lending Library</source>
-<target state="needs-review-translation">Bibliothèque de prêt</target>
-</trans-unit>
-<trans-unit id="sbb362f844e236028">
-  <source>Borrow 14 Days</source>
-<target state="needs-review-translation">Emprunt de 14 jours</target>
-</trans-unit>
-<trans-unit id="s9fb0e3bc7de4bf8f">
-  <source>Always Available</source>
-<target state="needs-review-translation">Toujours disponible</target>
-</trans-unit>
-<trans-unit id="s70a5d875c5467e57">
-  <source>Quote</source>
-<target state="needs-review-translation">Citation</target>
-</trans-unit>
-<trans-unit id="s6be3ee5386181ff1">
-  <source>Political Ad</source>
-<target state="needs-review-translation">Publicité politique</target>
-</trans-unit>
-<trans-unit id="s90a8434ed9c2a23f">
-  <source>Fact Check</source>
-<target state="needs-review-translation">Vérification des faits</target>
-</trans-unit>
-<trans-unit id="s1228605ee65ddefa">
-  <source><x id="0" equiv-text="${formattedCount}"/> result</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${formattedCount}"/> résultat</target>
-</trans-unit>
-<trans-unit id="s387a4a41718122cb">
-  <source><x id="0" equiv-text="${formattedCount}"/> results</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${formattedCount}"/> résultats</target>
-</trans-unit>
-<trans-unit id="s1649fb48f787df05">
-  <source><x id="0" equiv-text="${letter}"/>: <x id="1" equiv-text="${formattedCount}"/> results</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${letter}"/> : <x id="1" equiv-text="${formattedCount}"/> résultats</target>
-</trans-unit>
-<trans-unit id="sa63f9a6193ff70ad">
-  <source>Sorting options</source>
-<target state="needs-review-translation">Options de tri</target>
-</trans-unit>
-<trans-unit id="s84d3dbcd121dd01b">
-  <source>descending</source>
-<target state="needs-review-translation">décroissant</target>
-</trans-unit>
-<trans-unit id="s8e68b824b99140a1">
-  <source>ascending</source>
-<target state="needs-review-translation">croissant</target>
-</trans-unit>
-<trans-unit id="sb7adab38b780c834">
-  <source>Change to <x id="0" equiv-text="${oppositeSortDirectionReadable}"/> sort</source>
-<target state="needs-review-translation">Passer au tri <x id="0" equiv-text="${oppositeSortDirectionReadable}"/></target>
-</trans-unit>
-<trans-unit id="sb200fe325d3e0ab3">
-  <source>Directions are not available for the current sort option</source>
-<target state="needs-review-translation">Le sens du tri n’est pas disponible pour l’option de tri actuelle</target>
-</trans-unit>
-<trans-unit id="s2c6298bfef78c37e">
-  <source>Tile view</source>
-<target state="needs-review-translation">Vue en mosaïque</target>
-</trans-unit>
-<trans-unit id="s45a359a3fa397256">
-  <source>List view</source>
-<target state="needs-review-translation">Vue en liste</target>
-</trans-unit>
-<trans-unit id="s4d5665b24e24b9e3">
-  <source>Compact list view</source>
-<target state="needs-review-translation">Vue en liste compacte</target>
-</trans-unit>
-<trans-unit id="s1aa21b9c0ffa83c2">
-  <source>Filter by title letter</source>
-<target state="needs-review-translation">Filtrer par première lettre du titre</target>
-</trans-unit>
-<trans-unit id="s9ce6e713435f440c">
-  <source>Filter by creator letter</source>
-<target state="needs-review-translation">Filtrer par première lettre du créateur</target>
-</trans-unit>
-<trans-unit id="s6a3c8edbec8d73b4">
-  <source><x id="0" equiv-text="${formattedCount}"/> item</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${formattedCount}"/> élément</target>
-</trans-unit>
-<trans-unit id="s125a86b2f45bbb25">
-  <source><x id="0" equiv-text="${formattedCount}"/> items</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${formattedCount}"/> éléments</target>
-</trans-unit>
-<trans-unit id="sd0d55e8a5b30ddbc">
-  <source>More info</source>
-<target state="needs-review-translation">Plus d’infos</target>
-</trans-unit>
-<trans-unit id="s6793629c1db37a66">
-  <source>by <x id="0" equiv-text="${displayedCreator}"/></source>
-<target state="needs-review-translation">par <x id="0" equiv-text="${displayedCreator}"/></target>
-</trans-unit>
-<trans-unit id="s5c73979f691e7fcc">
-  <source>volume|issue</source>
-<target state="needs-review-translation">volume|numéro</target>
-</trans-unit>
-<trans-unit id="sfdaff50162b13cc2">
-  <source>Volume <x id="0" equiv-text="${this.model.volume}"/>, Issue <x id="1" equiv-text="${this.model.issue}"/></source>
-<target state="needs-review-translation">Volume <x id="0" equiv-text="${this.model.volume}"/>, numéro <x id="1" equiv-text="${this.model.issue}"/></target>
-</trans-unit>
-<trans-unit id="s819258a281266f50">
-  <source>weekly views</source>
-<target state="needs-review-translation">vues hebdomadaires</target>
-</trans-unit>
-<trans-unit id="s027d72711d00e2ff">
-  <source>Account Stats</source>
-<target state="needs-review-translation">Statistiques du compte</target>
-</trans-unit>
-<trans-unit id="s46728ac92301a821">
-  <source>Item Stats</source>
-<target state="needs-review-translation">Statistiques de l’élément</target>
-</trans-unit>
-<trans-unit id="s91c95e3f33defa93">
-  <source>Mediatype:</source>
-<target state="needs-review-translation">Type de média :</target>
-</trans-unit>
-<trans-unit id="s984a5e18d85b6d57">
-  <source><x id="0" equiv-text="${formattedCount} ${label}"/></source>
-<target state="needs-review-translation"><x id="0" equiv-text="${formattedCount} ${label}"/></target>
-</trans-unit>
-<trans-unit id="sebd0f6fd006a98ac">
-  <source>all-time views</source>
-<target state="needs-review-translation">vues, tous temps</target>
-</trans-unit>
-<trans-unit id="sb5b8614f47ae519d">
-  <source>uploads</source>
-<target state="needs-review-translation">téléversements</target>
-</trans-unit>
-<trans-unit id="s24d45627f1e95f7a">
-  <source>favorites</source>
-<target state="needs-review-translation">favoris</target>
-</trans-unit>
-<trans-unit id="s089297421a0eedd6">
-  <source>reviews</source>
-<target state="needs-review-translation">critiques</target>
-</trans-unit>
-<trans-unit id="s8ca015950940c078">
-  <source>clips</source>
-<target state="needs-review-translation">extraits</target>
-</trans-unit>
-<trans-unit id="sc6432b98425e5737">
-  <source>Press Up Arrow to exit item detail preview</source>
-<target state="needs-review-translation">Appuyez sur la flèche haut pour quitter l’aperçu des détails de l’élément</target>
-</trans-unit>
-<trans-unit id="sd2223afb7d6b100d">
-  <source>Type</source>
-<target state="needs-review-translation">Type</target>
-</trans-unit>
-<trans-unit id="s6fc9985cacb3eaa2">
-  <source>View <x id="0" equiv-text="${this.model?.title}"/></source>
-<target state="needs-review-translation">Voir <x id="0" equiv-text="${this.model?.title}"/></target>
-</trans-unit>
-<trans-unit id="s8f87ca21cd0e0907">
-  <source>See more: <x id="0" equiv-text="${this.model?.mediatype}"/></source>
-<target state="needs-review-translation">Voir plus : <x id="0" equiv-text="${this.model?.mediatype}"/></target>
-</trans-unit>
-<trans-unit id="s5f43af3669b1e098">
-  <source>Source</source>
-<target state="needs-review-translation">Source</target>
-</trans-unit>
-<trans-unit id="s5b528a7f6c0c40af">
-  <source>Volume</source>
-<target state="needs-review-translation">Volume</target>
-</trans-unit>
-<trans-unit id="sd8adbc60f2886b80">
-  <source>Issue</source>
-<target state="needs-review-translation">Numéro</target>
-</trans-unit>
-<trans-unit id="s09134b07b5aacab4">
-  <source>By</source>
-<target state="needs-review-translation">Par</target>
-</trans-unit>
-<trans-unit id="sabc57021558fd9c2">
-  <source>(Favorited search query)</source>
-<target state="needs-review-translation">(Recherche favorite)</target>
-</trans-unit>
-<trans-unit id="s5c225a179e34f704">
-  <source>Avg Rating</source>
-<target state="needs-review-translation">Note moyenne</target>
-</trans-unit>
-<trans-unit id="s7f3437809d931336">
-  <source>Reviews</source>
-<target state="needs-review-translation">Critiques</target>
-</trans-unit>
-<trans-unit id="s8865f02d9ebbd0f5">
-  <source>Topics</source>
-<target state="needs-review-translation">Sujets</target>
-</trans-unit>
-<trans-unit id="sea80c016fb691d2e">
-  <source>out of 5 stars</source>
-<target state="needs-review-translation">sur 5 étoiles</target>
-</trans-unit>
-<trans-unit id="scff6c3b650f37317">
-  <source>Untitled item</source>
-<target state="needs-review-translation">Élément sans titre</target>
-</trans-unit>
-<trans-unit id="s4369ef9b51b71a0b">
-  <source>Press Down Arrow to preview item details</source>
-<target state="needs-review-translation">Appuyez sur la flèche bas pour afficher un aperçu des détails de l’élément</target>
-</trans-unit>
-<trans-unit id="s1348f0497a99fe1b">
-  <source>Remove this item from the list</source>
-<target state="needs-review-translation">Retirer cet élément de la liste</target>
-</trans-unit>
-<trans-unit id="sfaa12ceed0995556">
-  <source>Archivist since <x id="0" equiv-text="${this.model.dateAdded.getFullYear()}"/></source>
-<target state="needs-review-translation">Archiviste depuis <x id="0" equiv-text="${this.model.dateAdded.getFullYear()}"/></target>
-</trans-unit>
-<trans-unit id="s4bfc4d609ee1ab33">
-  <source>Archived</source>
-<target state="needs-review-translation">Archivé</target>
-</trans-unit>
-<trans-unit id="sb89d8d8bc0c08e98">
-  <source>Reviewed</source>
-<target state="needs-review-translation">Critiqué</target>
-</trans-unit>
-<trans-unit id="se871c20e39ace2a5">
-  <source>Added</source>
-<target state="needs-review-translation">Ajouté</target>
-</trans-unit>
-<trans-unit id="s6d3b5b0561ba34c9">
-  <source>Published</source>
-<target state="needs-review-translation">Publié</target>
-</trans-unit>
-<trans-unit id="sd6dcb78ea83e6111">
-  <source><x id="0" equiv-text="${size}"/> byte</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> octet</target>
-</trans-unit>
-<trans-unit id="s576d4967e1ff7986">
-  <source><x id="0" equiv-text="${size}"/> bytes</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> octets</target>
-</trans-unit>
-<trans-unit id="seb88e51c2513b62c">
-  <source><x id="0" equiv-text="${size}"/> kilobyte</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> kilooctet</target>
-</trans-unit>
-<trans-unit id="s4d53add3007ee36d">
-  <source><x id="0" equiv-text="${size}"/> kilobytes</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> kilooctets</target>
-</trans-unit>
-<trans-unit id="sdf69091630b88e37">
-  <source><x id="0" equiv-text="${size}"/> megabyte</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> mégaoctet</target>
-</trans-unit>
-<trans-unit id="s5808b4b4c999bd8c">
-  <source><x id="0" equiv-text="${size}"/> megabytes</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> mégaoctets</target>
-</trans-unit>
-<trans-unit id="s74cba6ca50670aa9">
-  <source><x id="0" equiv-text="${size}"/> gigabyte</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> gigaoctet</target>
-</trans-unit>
-<trans-unit id="sdd1743c69f17706e">
-  <source><x id="0" equiv-text="${size}"/> gigabytes</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> gigaoctets</target>
-</trans-unit>
-<trans-unit id="s919c97efeda9854f">
-  <source><x id="0" equiv-text="${size}"/> terabyte</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> téraoctet</target>
-</trans-unit>
-<trans-unit id="s169b68b0d70d64f4">
-  <source><x id="0" equiv-text="${size}"/> terabytes</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> téraoctets</target>
-</trans-unit>
-<trans-unit id="se0ce95409b2f48b1">
-  <source><x id="0" equiv-text="${size}"/> petabyte</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> pétaoctet</target>
-</trans-unit>
-<trans-unit id="s2e505ec7b158a1a6">
-  <source><x id="0" equiv-text="${size}"/> petabytes</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> pétaoctets</target>
-</trans-unit>
-<trans-unit id="s6471716d93a86047">
-  <source><x id="0" equiv-text="${size}"/> exabyte</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> exaoctet</target>
-</trans-unit>
-<trans-unit id="s5523f131e71b785c">
-  <source><x id="0" equiv-text="${size}"/> exabytes</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> exaoctets</target>
-</trans-unit>
-<trans-unit id="seaa8073d775d898b">
-  <source><x id="0" equiv-text="${size}"/> zettabyte</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> zettaoctet</target>
-</trans-unit>
-<trans-unit id="s190e4571d3f17068">
-  <source><x id="0" equiv-text="${size}"/> zettabytes</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> zettaoctets</target>
-</trans-unit>
-<trans-unit id="s37c1658491ef819c">
-  <source><x id="0" equiv-text="${size}"/> yottabyte</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> yottaoctet</target>
-</trans-unit>
-<trans-unit id="sad216f43f9f9c91d">
-  <source><x id="0" equiv-text="${size}"/> yottabytes</source>
-<target state="needs-review-translation"><x id="0" equiv-text="${size}"/> yottaoctets</target>
-</trans-unit>
-<trans-unit id="s088e3807b53946aa">
-  <source>en</source>
-<target state="needs-review-translation">fr</target>
-  <note from="lit-localize">Not shown to users. Reports the active locale: translators should translate this to the ISO code of the locale they are translating into.</note>
-</trans-unit>
-</body>
-</file>
+        <target state="needs-review-translation">Le moteur de recherche a rencontré une erreur lors du chargement de cette collection. Si le problème persiste, écrivez-nous à <x id="0" equiv-text="&lt;a href=&quot;mailto:info@archive.org&quot;&gt;"/>info@archive.org<x id="1" equiv-text="&lt;/a&gt;"/>.</target>
+      </trans-unit>
+      <trans-unit id="sb0ff4efb0328eb4b" xml:space="preserve">
+        <source>Error details:</source>
+        <target state="needs-review-translation">Détails de l’erreur :</target>
+      </trans-unit>
+      <trans-unit id="s10c473ba9d85039c" xml:space="preserve">
+        <source>Apply date range</source>
+        <target state="needs-review-translation">Appliquer la plage de dates</target>
+      </trans-unit>
+      <trans-unit id="s04a2e4a6caf07c66" xml:space="preserve">
+        <source>Select items to remove</source>
+        <target state="needs-review-translation">Sélectionner les éléments à retirer</target>
+      </trans-unit>
+      <trans-unit id="sb58c82618718d16e" xml:space="preserve">
+        <source>Remove selected items</source>
+        <target state="needs-review-translation">Retirer les éléments sélectionnés</target>
+      </trans-unit>
+      <trans-unit id="s350e83d078cf47d6" xml:space="preserve">
+        <source>Item Manager the items</source>
+        <target state="needs-review-translation">Gérer les éléments dans Item Manager</target>
+      </trans-unit>
+      <trans-unit id="sd0b6082239185272" xml:space="preserve">
+        <source>Select all</source>
+        <target state="needs-review-translation">Tout sélectionner</target>
+      </trans-unit>
+      <trans-unit id="s03c4a59d394f8285" xml:space="preserve">
+        <source>Unselect all</source>
+        <target state="needs-review-translation">Tout désélectionner</target>
+      </trans-unit>
+      <trans-unit id="s675ca32d5ae11dcc" xml:space="preserve">
+        <source>Note: It may take a few minutes for these items to stop appearing in your uploads list.</source>
+        <target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que ces éléments disparaissent de votre liste de téléversements.</target>
+      </trans-unit>
+      <trans-unit id="se1dd81cd767b2b98" xml:space="preserve">
+        <source>Note: It may take a few minutes for this item to stop appearing in your uploads list.</source>
+        <target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que cet élément disparaisse de votre liste de téléversements.</target>
+      </trans-unit>
+      <trans-unit id="s3659ff5488b62143" xml:space="preserve">
+        <source>Note: It may take a few minutes for these items to stop appearing in your web archives list.</source>
+        <target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que ces éléments disparaissent de votre liste d’archives web.</target>
+      </trans-unit>
+      <trans-unit id="s6e42e5e330244f67" xml:space="preserve">
+        <source>Note: It may take a few minutes for this item to stop appearing in your web archives list.</source>
+        <target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que cet élément disparaisse de votre liste d’archives web.</target>
+      </trans-unit>
+      <trans-unit id="s583ff43301fa7817" xml:space="preserve">
+        <source>Note: It may take a few minutes for these items to stop appearing in your favorites list.</source>
+        <target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que ces éléments disparaissent de votre liste de favoris.</target>
+      </trans-unit>
+      <trans-unit id="s7abf4f48abeedddb" xml:space="preserve">
+        <source>Note: It may take a few minutes for this item to stop appearing in your favorites list.</source>
+        <target state="needs-review-translation">Remarque : il peut falloir quelques minutes avant que cet élément disparaisse de votre liste de favoris.</target>
+      </trans-unit>
+      <trans-unit id="sd2dc41d0d42a188b" xml:space="preserve">
+        <source>Are you sure you want to remove these items?</source>
+        <target state="needs-review-translation">Voulez-vous vraiment retirer ces éléments ?</target>
+      </trans-unit>
+      <trans-unit id="sc81c9ceea4c97767" xml:space="preserve">
+        <source>Removing selected items...</source>
+        <target state="needs-review-translation">Retrait des éléments sélectionnés...</target>
+      </trans-unit>
+      <trans-unit id="s2037bf213b8e419b" xml:space="preserve">
+        <source>Error: unable to remove items</source>
+        <target state="needs-review-translation">Erreur : impossible de retirer les éléments</target>
+      </trans-unit>
+      <trans-unit id="se9ab756faba48167" xml:space="preserve">
+        <source>An error occurred while removing items. Please try again in a few minutes.</source>
+        <target state="needs-review-translation">Une erreur s’est produite lors du retrait des éléments. Veuillez réessayer dans quelques minutes.</target>
+      </trans-unit>
+      <trans-unit id="s4e1b7bc897f8c089" xml:space="preserve">
+        <source>Remove items</source>
+        <target state="needs-review-translation">Retirer les éléments</target>
+      </trans-unit>
+      <trans-unit id="s846b3790b6e25c1c" xml:space="preserve">
+        <source>Account</source>
+        <target state="needs-review-translation">Compte</target>
+      </trans-unit>
+      <trans-unit id="s08e6bd98452e6bb9" xml:space="preserve">
+        <source>Audio</source>
+        <target state="needs-review-translation">Audio</target>
+      </trans-unit>
+      <trans-unit id="sac8256732f2ee1e5" xml:space="preserve">
+        <source>Data</source>
+        <target state="needs-review-translation">Données</target>
+      </trans-unit>
+      <trans-unit id="sd6ac8009a2a7effb" xml:space="preserve">
+        <source>E-tree</source>
+        <target state="needs-review-translation">E-tree</target>
+      </trans-unit>
+      <trans-unit id="sd1f81a84eeb7c29b" xml:space="preserve">
+        <source>Film</source>
+        <target state="needs-review-translation">Film</target>
+      </trans-unit>
+      <trans-unit id="s3d93f9ea0c5a13fa" xml:space="preserve">
+        <source>Image</source>
+        <target state="needs-review-translation">Image</target>
+      </trans-unit>
+      <trans-unit id="se35de1f96af7ec6f" xml:space="preserve">
+        <source>Movie</source>
+        <target state="needs-review-translation">Film</target>
+      </trans-unit>
+      <trans-unit id="s47d3bb78437e7f74" xml:space="preserve">
+        <source>Radio</source>
+        <target state="needs-review-translation">Radio</target>
+      </trans-unit>
+      <trans-unit id="sfec0c302ab140e30" xml:space="preserve">
+        <source>Software</source>
+        <target state="needs-review-translation">Logiciel</target>
+      </trans-unit>
+      <trans-unit id="s2492f5fb1b05b45e" xml:space="preserve">
+        <source>Text</source>
+        <target state="needs-review-translation">Texte</target>
+      </trans-unit>
+      <trans-unit id="s09352207b5c76b6f" xml:space="preserve">
+        <source>TV</source>
+        <target state="needs-review-translation">TV</target>
+      </trans-unit>
+      <trans-unit id="sa052f7f79d739859" xml:space="preserve">
+        <source>TV Political Ad</source>
+        <target state="needs-review-translation">Publicité politique TV</target>
+      </trans-unit>
+      <trans-unit id="sa471309f46635717" xml:space="preserve">
+        <source>TV Fact Check</source>
+        <target state="needs-review-translation">Vérification des faits TV</target>
+      </trans-unit>
+      <trans-unit id="s7da36f2d9999ec0f" xml:space="preserve">
+        <source>TV Quote</source>
+        <target state="needs-review-translation">Citation TV</target>
+      </trans-unit>
+      <trans-unit id="s85186a61e0d55bac" xml:space="preserve">
+        <source>Video</source>
+        <target state="needs-review-translation">Vidéo</target>
+      </trans-unit>
+      <trans-unit id="s74aa0119e62b2b51" xml:space="preserve">
+        <source>Web</source>
+        <target state="needs-review-translation">Web</target>
+      </trans-unit>
+      <trans-unit id="s5d929ff1619ac0c9" xml:space="preserve">
+        <source>Search</source>
+        <target state="needs-review-translation">Rechercher</target>
+      </trans-unit>
+      <trans-unit id="s4f7142f34f35ed6d" xml:space="preserve">
+        <source>Log in to view this item</source>
+        <target state="needs-review-translation">Connectez-vous pour voir cet élément</target>
+      </trans-unit>
+      <trans-unit id="sa731b8677f830182" xml:space="preserve">
+        <source>Content may be inappropriate</source>
+        <target state="needs-review-translation">Le contenu peut être inapproprié</target>
+      </trans-unit>
+      <trans-unit id="saf30fc1eade20268" xml:space="preserve">
+        <source>Relevance</source>
+        <target state="needs-review-translation">Pertinence</target>
+      </trans-unit>
+      <trans-unit id="scc44d457ed96108c" xml:space="preserve">
+        <source>All-time views</source>
+        <target state="needs-review-translation">Vues, tous temps</target>
+      </trans-unit>
+      <trans-unit id="s8ef9b6c2af31a130" xml:space="preserve">
+        <source>Weekly views</source>
+        <target state="needs-review-translation">Vues hebdomadaires</target>
+      </trans-unit>
+      <trans-unit id="s99f110d27e30b289" xml:space="preserve">
+        <source>Title</source>
+        <target state="needs-review-translation">Titre</target>
+      </trans-unit>
+      <trans-unit id="s8b153325befe824b" xml:space="preserve">
+        <source>Date published</source>
+        <target state="needs-review-translation">Date de publication</target>
+      </trans-unit>
+      <trans-unit id="s6b35590c360852a5" xml:space="preserve">
+        <source>Date archived</source>
+        <target state="needs-review-translation">Date d’archivage</target>
+      </trans-unit>
+      <trans-unit id="s1b6ac21f2337d642" xml:space="preserve">
+        <source>Date reviewed</source>
+        <target state="needs-review-translation">Date de critique</target>
+      </trans-unit>
+      <trans-unit id="s621283dc7bb413cf" xml:space="preserve">
+        <source>Date added</source>
+        <target state="needs-review-translation">Date d’ajout</target>
+      </trans-unit>
+      <trans-unit id="sa666712981e141a5" xml:space="preserve">
+        <source>Date favorited</source>
+        <target state="needs-review-translation">Date de mise en favori</target>
+      </trans-unit>
+      <trans-unit id="sb3f922fbbc355ef7" xml:space="preserve">
+        <source>Creator</source>
+        <target state="needs-review-translation">Créateur</target>
+      </trans-unit>
+      <trans-unit id="sbbc53e0e54d7946f" xml:space="preserve">
+        <source>Subject</source>
+        <target state="needs-review-translation">Sujet</target>
+      </trans-unit>
+      <trans-unit id="sbea4e386905763f6" xml:space="preserve">
+        <source>Availability</source>
+        <target state="needs-review-translation">Disponibilité</target>
+      </trans-unit>
+      <trans-unit id="s0864063d5cb2f8f1" xml:space="preserve">
+        <source>Media Type</source>
+        <target state="needs-review-translation">Type de média</target>
+      </trans-unit>
+      <trans-unit id="sefcf950b3cc4fc3b" xml:space="preserve">
+        <source>Language</source>
+        <target state="needs-review-translation">Langue</target>
+      </trans-unit>
+      <trans-unit id="sa7eea45fe1e4d231" xml:space="preserve">
+        <source>Collection</source>
+        <target state="needs-review-translation">Collection</target>
+      </trans-unit>
+      <trans-unit id="sa6f2645578b2d2bc" xml:space="preserve">
+        <source>Year</source>
+        <target state="needs-review-translation">Année</target>
+      </trans-unit>
+      <trans-unit id="s9dc9dd05aab83a09" xml:space="preserve">
+        <source>Clip Type</source>
+        <target state="needs-review-translation">Type d’extrait</target>
+      </trans-unit>
+      <trans-unit id="s7cd7aa6578a69dab" xml:space="preserve">
+        <source>Program</source>
+        <target state="needs-review-translation">Émission</target>
+      </trans-unit>
+      <trans-unit id="s40d76f1f51639ec0" xml:space="preserve">
+        <source>Person</source>
+        <target state="needs-review-translation">Personne</target>
+      </trans-unit>
+      <trans-unit id="s963a29c7019722e9" xml:space="preserve">
+        <source>Sponsor</source>
+        <target state="needs-review-translation">Parrain</target>
+      </trans-unit>
+      <trans-unit id="se7bc8e5a2a50ab94" xml:space="preserve">
+        <source>Subjects</source>
+        <target state="needs-review-translation">Sujets</target>
+      </trans-unit>
+      <trans-unit id="sf4ef1c44841c44e6" xml:space="preserve">
+        <source>Media Types</source>
+        <target state="needs-review-translation">Types de média</target>
+      </trans-unit>
+      <trans-unit id="s42b68a1842b8ae58" xml:space="preserve">
+        <source>Languages</source>
+        <target state="needs-review-translation">Langues</target>
+      </trans-unit>
+      <trans-unit id="s05b4f5c0ceaf9a4c" xml:space="preserve">
+        <source>Creators</source>
+        <target state="needs-review-translation">Créateurs</target>
+      </trans-unit>
+      <trans-unit id="s3f5390ecd7d14626" xml:space="preserve">
+        <source>Collections</source>
+        <target state="needs-review-translation">Collections</target>
+      </trans-unit>
+      <trans-unit id="s60b34c3c17dc35bd" xml:space="preserve">
+        <source>Years</source>
+        <target state="needs-review-translation">Années</target>
+      </trans-unit>
+      <trans-unit id="sd63d0aa1170b5d4e" xml:space="preserve">
+        <source>Clip Types</source>
+        <target state="needs-review-translation">Types d’extrait</target>
+      </trans-unit>
+      <trans-unit id="sc914626c031e3608" xml:space="preserve">
+        <source>Programs</source>
+        <target state="needs-review-translation">Émissions</target>
+      </trans-unit>
+      <trans-unit id="s4854cd48f30ff8ee" xml:space="preserve">
+        <source>People</source>
+        <target state="needs-review-translation">Personnes</target>
+      </trans-unit>
+      <trans-unit id="sdbf79727b3cfcbae" xml:space="preserve">
+        <source>Sponsors</source>
+        <target state="needs-review-translation">Parrains</target>
+      </trans-unit>
+      <trans-unit id="sc1a39f411862864b" xml:space="preserve">
+        <source>Lending Library</source>
+        <target state="needs-review-translation">Bibliothèque de prêt</target>
+      </trans-unit>
+      <trans-unit id="sbb362f844e236028" xml:space="preserve">
+        <source>Borrow 14 Days</source>
+        <target state="needs-review-translation">Emprunt de 14 jours</target>
+      </trans-unit>
+      <trans-unit id="s9fb0e3bc7de4bf8f" xml:space="preserve">
+        <source>Always Available</source>
+        <target state="needs-review-translation">Toujours disponible</target>
+      </trans-unit>
+      <trans-unit id="s70a5d875c5467e57" xml:space="preserve">
+        <source>Quote</source>
+        <target state="needs-review-translation">Citation</target>
+      </trans-unit>
+      <trans-unit id="s6be3ee5386181ff1" xml:space="preserve">
+        <source>Political Ad</source>
+        <target state="needs-review-translation">Publicité politique</target>
+      </trans-unit>
+      <trans-unit id="s90a8434ed9c2a23f" xml:space="preserve">
+        <source>Fact Check</source>
+        <target state="needs-review-translation">Vérification des faits</target>
+      </trans-unit>
+      <trans-unit id="s1228605ee65ddefa" xml:space="preserve">
+        <source><x id="0" equiv-text="${formattedCount}"/> result</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${formattedCount}"/> résultat</target>
+      </trans-unit>
+      <trans-unit id="s387a4a41718122cb" xml:space="preserve">
+        <source><x id="0" equiv-text="${formattedCount}"/> results</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${formattedCount}"/> résultats</target>
+      </trans-unit>
+      <trans-unit id="s1649fb48f787df05" xml:space="preserve">
+        <source><x id="0" equiv-text="${letter}"/>: <x id="1" equiv-text="${formattedCount}"/> results</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${letter}"/> : <x id="1" equiv-text="${formattedCount}"/> résultats</target>
+      </trans-unit>
+      <trans-unit id="sa63f9a6193ff70ad" xml:space="preserve">
+        <source>Sorting options</source>
+        <target state="needs-review-translation">Options de tri</target>
+      </trans-unit>
+      <trans-unit id="s84d3dbcd121dd01b" xml:space="preserve">
+        <source>descending</source>
+        <target state="needs-review-translation">décroissant</target>
+      </trans-unit>
+      <trans-unit id="s8e68b824b99140a1" xml:space="preserve">
+        <source>ascending</source>
+        <target state="needs-review-translation">croissant</target>
+      </trans-unit>
+      <trans-unit id="sb7adab38b780c834" xml:space="preserve">
+        <source>Change to <x id="0" equiv-text="${oppositeSortDirectionReadable}"/> sort</source>
+        <target state="needs-review-translation">Passer au tri <x id="0" equiv-text="${oppositeSortDirectionReadable}"/></target>
+      </trans-unit>
+      <trans-unit id="sb200fe325d3e0ab3" xml:space="preserve">
+        <source>Directions are not available for the current sort option</source>
+        <target state="needs-review-translation">Le sens du tri n’est pas disponible pour l’option de tri actuelle</target>
+      </trans-unit>
+      <trans-unit id="s2c6298bfef78c37e" xml:space="preserve">
+        <source>Tile view</source>
+        <target state="needs-review-translation">Vue en mosaïque</target>
+      </trans-unit>
+      <trans-unit id="s45a359a3fa397256" xml:space="preserve">
+        <source>List view</source>
+        <target state="needs-review-translation">Vue en liste</target>
+      </trans-unit>
+      <trans-unit id="s4d5665b24e24b9e3" xml:space="preserve">
+        <source>Compact list view</source>
+        <target state="needs-review-translation">Vue en liste compacte</target>
+      </trans-unit>
+      <trans-unit id="s1aa21b9c0ffa83c2" xml:space="preserve">
+        <source>Filter by title letter</source>
+        <target state="needs-review-translation">Filtrer par première lettre du titre</target>
+      </trans-unit>
+      <trans-unit id="s9ce6e713435f440c" xml:space="preserve">
+        <source>Filter by creator letter</source>
+        <target state="needs-review-translation">Filtrer par première lettre du créateur</target>
+      </trans-unit>
+      <trans-unit id="s6a3c8edbec8d73b4" xml:space="preserve">
+        <source><x id="0" equiv-text="${formattedCount}"/> item</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${formattedCount}"/> élément</target>
+      </trans-unit>
+      <trans-unit id="s125a86b2f45bbb25" xml:space="preserve">
+        <source><x id="0" equiv-text="${formattedCount}"/> items</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${formattedCount}"/> éléments</target>
+      </trans-unit>
+      <trans-unit id="sd0d55e8a5b30ddbc" xml:space="preserve">
+        <source>More info</source>
+        <target state="needs-review-translation">Plus d’infos</target>
+      </trans-unit>
+      <trans-unit id="s6793629c1db37a66" xml:space="preserve">
+        <source>by <x id="0" equiv-text="${displayedCreator}"/></source>
+        <target state="needs-review-translation">par <x id="0" equiv-text="${displayedCreator}"/></target>
+      </trans-unit>
+      <trans-unit id="s5c73979f691e7fcc" xml:space="preserve">
+        <source>volume|issue</source>
+        <target state="needs-review-translation">volume|numéro</target>
+      </trans-unit>
+      <trans-unit id="sfdaff50162b13cc2" xml:space="preserve">
+        <source>Volume <x id="0" equiv-text="${this.model.volume}"/>, Issue <x id="1" equiv-text="${this.model.issue}"/></source>
+        <target state="needs-review-translation">Volume <x id="0" equiv-text="${this.model.volume}"/>, numéro <x id="1" equiv-text="${this.model.issue}"/></target>
+      </trans-unit>
+      <trans-unit id="s819258a281266f50" xml:space="preserve">
+        <source>weekly views</source>
+        <target state="needs-review-translation">vues hebdomadaires</target>
+      </trans-unit>
+      <trans-unit id="s027d72711d00e2ff" xml:space="preserve">
+        <source>Account Stats</source>
+        <target state="needs-review-translation">Statistiques du compte</target>
+      </trans-unit>
+      <trans-unit id="s46728ac92301a821" xml:space="preserve">
+        <source>Item Stats</source>
+        <target state="needs-review-translation">Statistiques de l’élément</target>
+      </trans-unit>
+      <trans-unit id="s91c95e3f33defa93" xml:space="preserve">
+        <source>Mediatype:</source>
+        <target state="needs-review-translation">Type de média :</target>
+      </trans-unit>
+      <trans-unit id="s984a5e18d85b6d57" xml:space="preserve">
+        <source><x id="0" equiv-text="${formattedCount} ${label}"/></source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${formattedCount} ${label}"/></target>
+      </trans-unit>
+      <trans-unit id="sebd0f6fd006a98ac" xml:space="preserve">
+        <source>all-time views</source>
+        <target state="needs-review-translation">vues, tous temps</target>
+      </trans-unit>
+      <trans-unit id="sb5b8614f47ae519d" xml:space="preserve">
+        <source>uploads</source>
+        <target state="needs-review-translation">téléversements</target>
+      </trans-unit>
+      <trans-unit id="s24d45627f1e95f7a" xml:space="preserve">
+        <source>favorites</source>
+        <target state="needs-review-translation">favoris</target>
+      </trans-unit>
+      <trans-unit id="s089297421a0eedd6" xml:space="preserve">
+        <source>reviews</source>
+        <target state="needs-review-translation">critiques</target>
+      </trans-unit>
+      <trans-unit id="s8ca015950940c078" xml:space="preserve">
+        <source>clips</source>
+        <target state="needs-review-translation">extraits</target>
+      </trans-unit>
+      <trans-unit id="sc6432b98425e5737" xml:space="preserve">
+        <source>Press Up Arrow to exit item detail preview</source>
+        <target state="needs-review-translation">Appuyez sur la flèche haut pour quitter l’aperçu des détails de l’élément</target>
+      </trans-unit>
+      <trans-unit id="sd2223afb7d6b100d" xml:space="preserve">
+        <source>Type</source>
+        <target state="needs-review-translation">Type</target>
+      </trans-unit>
+      <trans-unit id="s6fc9985cacb3eaa2" xml:space="preserve">
+        <source>View <x id="0" equiv-text="${this.model?.title}"/></source>
+        <target state="needs-review-translation">Voir <x id="0" equiv-text="${this.model?.title}"/></target>
+      </trans-unit>
+      <trans-unit id="s8f87ca21cd0e0907" xml:space="preserve">
+        <source>See more: <x id="0" equiv-text="${this.model?.mediatype}"/></source>
+        <target state="needs-review-translation">Voir plus : <x id="0" equiv-text="${this.model?.mediatype}"/></target>
+      </trans-unit>
+      <trans-unit id="s5f43af3669b1e098" xml:space="preserve">
+        <source>Source</source>
+        <target state="needs-review-translation">Source</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af" xml:space="preserve">
+        <source>Volume</source>
+        <target state="needs-review-translation">Volume</target>
+      </trans-unit>
+      <trans-unit id="sd8adbc60f2886b80" xml:space="preserve">
+        <source>Issue</source>
+        <target state="needs-review-translation">Numéro</target>
+      </trans-unit>
+      <trans-unit id="s09134b07b5aacab4" xml:space="preserve">
+        <source>By</source>
+        <target state="needs-review-translation">Par</target>
+      </trans-unit>
+      <trans-unit id="sabc57021558fd9c2" xml:space="preserve">
+        <source>(Favorited search query)</source>
+        <target state="needs-review-translation">(Recherche favorite)</target>
+      </trans-unit>
+      <trans-unit id="s5c225a179e34f704" xml:space="preserve">
+        <source>Avg Rating</source>
+        <target state="needs-review-translation">Note moyenne</target>
+      </trans-unit>
+      <trans-unit id="s7f3437809d931336" xml:space="preserve">
+        <source>Reviews</source>
+        <target state="needs-review-translation">Critiques</target>
+      </trans-unit>
+      <trans-unit id="s8865f02d9ebbd0f5" xml:space="preserve">
+        <source>Topics</source>
+        <target state="needs-review-translation">Sujets</target>
+      </trans-unit>
+      <trans-unit id="sea80c016fb691d2e" xml:space="preserve">
+        <source>out of 5 stars</source>
+        <target state="needs-review-translation">sur 5 étoiles</target>
+      </trans-unit>
+      <trans-unit id="scff6c3b650f37317" xml:space="preserve">
+        <source>Untitled item</source>
+        <target state="needs-review-translation">Élément sans titre</target>
+      </trans-unit>
+      <trans-unit id="s4369ef9b51b71a0b" xml:space="preserve">
+        <source>Press Down Arrow to preview item details</source>
+        <target state="needs-review-translation">Appuyez sur la flèche bas pour afficher un aperçu des détails de l’élément</target>
+      </trans-unit>
+      <trans-unit id="s1348f0497a99fe1b" xml:space="preserve">
+        <source>Remove this item from the list</source>
+        <target state="needs-review-translation">Retirer cet élément de la liste</target>
+      </trans-unit>
+      <trans-unit id="sfaa12ceed0995556" xml:space="preserve">
+        <source>Archivist since <x id="0" equiv-text="${this.model.dateAdded.getFullYear()}"/></source>
+        <target state="needs-review-translation">Archiviste depuis <x id="0" equiv-text="${this.model.dateAdded.getFullYear()}"/></target>
+      </trans-unit>
+      <trans-unit id="s4bfc4d609ee1ab33" xml:space="preserve">
+        <source>Archived</source>
+        <target state="needs-review-translation">Archivé</target>
+      </trans-unit>
+      <trans-unit id="sb89d8d8bc0c08e98" xml:space="preserve">
+        <source>Reviewed</source>
+        <target state="needs-review-translation">Critiqué</target>
+      </trans-unit>
+      <trans-unit id="se871c20e39ace2a5" xml:space="preserve">
+        <source>Added</source>
+        <target state="needs-review-translation">Ajouté</target>
+      </trans-unit>
+      <trans-unit id="s6d3b5b0561ba34c9" xml:space="preserve">
+        <source>Published</source>
+        <target state="needs-review-translation">Publié</target>
+      </trans-unit>
+      <trans-unit id="sd6dcb78ea83e6111" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> byte</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> octet</target>
+      </trans-unit>
+      <trans-unit id="s576d4967e1ff7986" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> bytes</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> octets</target>
+      </trans-unit>
+      <trans-unit id="seb88e51c2513b62c" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> kilobyte</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> kilooctet</target>
+      </trans-unit>
+      <trans-unit id="s4d53add3007ee36d" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> kilobytes</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> kilooctets</target>
+      </trans-unit>
+      <trans-unit id="sdf69091630b88e37" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> megabyte</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> mégaoctet</target>
+      </trans-unit>
+      <trans-unit id="s5808b4b4c999bd8c" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> megabytes</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> mégaoctets</target>
+      </trans-unit>
+      <trans-unit id="s74cba6ca50670aa9" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> gigabyte</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> gigaoctet</target>
+      </trans-unit>
+      <trans-unit id="sdd1743c69f17706e" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> gigabytes</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> gigaoctets</target>
+      </trans-unit>
+      <trans-unit id="s919c97efeda9854f" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> terabyte</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> téraoctet</target>
+      </trans-unit>
+      <trans-unit id="s169b68b0d70d64f4" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> terabytes</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> téraoctets</target>
+      </trans-unit>
+      <trans-unit id="se0ce95409b2f48b1" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> petabyte</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> pétaoctet</target>
+      </trans-unit>
+      <trans-unit id="s2e505ec7b158a1a6" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> petabytes</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> pétaoctets</target>
+      </trans-unit>
+      <trans-unit id="s6471716d93a86047" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> exabyte</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> exaoctet</target>
+      </trans-unit>
+      <trans-unit id="s5523f131e71b785c" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> exabytes</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> exaoctets</target>
+      </trans-unit>
+      <trans-unit id="seaa8073d775d898b" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> zettabyte</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> zettaoctet</target>
+      </trans-unit>
+      <trans-unit id="s190e4571d3f17068" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> zettabytes</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> zettaoctets</target>
+      </trans-unit>
+      <trans-unit id="s37c1658491ef819c" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> yottabyte</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> yottaoctet</target>
+      </trans-unit>
+      <trans-unit id="sad216f43f9f9c91d" xml:space="preserve">
+        <source><x id="0" equiv-text="${size}"/> yottabytes</source>
+        <target state="needs-review-translation"><x id="0" equiv-text="${size}"/> yottaoctets</target>
+      </trans-unit>
+      <trans-unit id="s088e3807b53946aa" xml:space="preserve">
+        <source>en</source>
+        <target state="needs-review-translation">fr</target>
+        <note from="lit-localize">Not shown to users. Reports the active locale: translators should translate this to the ISO code of the locale they are translating into.</note>
+      </trans-unit>
+    </body>
+  </file>
 </xliff>
