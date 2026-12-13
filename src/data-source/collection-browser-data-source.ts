@@ -35,6 +35,10 @@ import { sha1 } from '../utils/sha1';
 import { mergeSelectedFacets } from '../utils/facet-utils';
 import { dateFilterField } from '../utils/date-filter-field';
 
+// `SearchServiceErrorType.searchEngineError`: the backend answered and
+// rejected the query, as opposed to a network or response-decoding failure.
+const SEARCH_ENGINE_ERROR_TYPE = 'SearchService.SearchEngineError';
+
 export class CollectionBrowserDataSource
   implements CollectionBrowserDataSourceInterface
 {
@@ -171,6 +175,8 @@ export class CollectionBrowserDataSource
    */
   queryErrorMessage?: string;
 
+  queryErrorIsServiceFailure = false;
+
   /**
    * Internal property to store the promise for any current TV channel maps fetch.
    */
@@ -257,6 +263,7 @@ export class CollectionBrowserDataSource
     this.parentCollections = [];
     this.previousQueryKey = '';
     this.queryErrorMessage = undefined;
+    this.queryErrorIsServiceFailure = false;
 
     this.offset = 0;
     this.numTileModels = 0;
@@ -1201,6 +1208,9 @@ export class CollectionBrowserDataSource
       this.queryErrorMessage = `${errorMsg ?? ''}${
         detailMsg ? `; ${detailMsg}` : ''
       }`;
+      this.queryErrorIsServiceFailure =
+        (searchResponse?.error?.type as string | undefined) !==
+        SEARCH_ENGINE_ERROR_TYPE;
 
       if (!this.queryErrorMessage) {
         this.queryErrorMessage = 'Missing or malformed response from backend';

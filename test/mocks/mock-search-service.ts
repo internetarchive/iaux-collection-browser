@@ -19,6 +19,7 @@ import {
   getMockSuccessFirstTitleResult,
   getMockSuccessFirstCreatorResult,
   getMockErrorResult,
+  getMockEngineErrorResult,
   getMockMalformedResult,
   getMockSuccessWithCollectionTitles,
   getMockSuccessWithChannelAliases,
@@ -70,6 +71,7 @@ const responses: Record<
   'tv-fields': getMockSuccessTvFields,
   'no-results': getMockSuccessNoResults,
   error: getMockErrorResult,
+  'engine-error': getMockEngineErrorResult,
   malformed: getMockMalformedResult,
 };
 

@@ -138,12 +138,6 @@
       <x id="1" equiv-text="&lt;/a&gt; "/></source>
 <target>El motor de búsqueda encontró un error, que puede tener que ver con tu búsqueda. <x id="0" equiv-text="&lt;a href=&quot;https://help.archive.org/help/search-building-powerful-complex-queries/&quot;&gt;"/> Consejos para construir búsquedas. <x id="1" equiv-text="&lt;/a&gt; "/></target>
 </trans-unit>
-<trans-unit id="h13064d5156c615de">
-  <source>The search engine encountered an error while loading this collection.
-      If the problem persists, please let us know at
-      <x id="0" equiv-text="&lt;a href=&quot;mailto:info@archive.org&quot;&gt;"/>info@archive.org<x id="1" equiv-text="&lt;/a&gt;"/>.</source>
-<target>El motor de búsqueda encontró un error al cargar esta colección. Si el problema continúa, avísanos en <x id="0" equiv-text="&lt;a href=&quot;mailto:info@archive.org&quot;&gt;"/>info@archive.org<x id="1" equiv-text="&lt;/a&gt;"/>.</target>
-</trans-unit>
 <trans-unit id="sb0ff4efb0328eb4b">
   <source>Error details:</source>
 <target>Detalles del error:</target>
@@ -800,6 +794,22 @@
   <source>en</source>
 <target>es</target>
   <note from="lit-localize">Not shown to users. Reports the active locale: translators should translate this to the ISO code of the locale they are translating into.</note>
+</trans-unit>
+<trans-unit id="sb215eac768cbb924">
+  <source>The search engine encountered an error while loading this collection.</source>
+<target>El motor de búsqueda encontró un error al cargar esta colección.</target>
+</trans-unit>
+<trans-unit id="s51d87677ac6e6569">
+  <source>Search is having trouble right now.</source>
+<target>La búsqueda tiene problemas en este momento.</target>
+</trans-unit>
+<trans-unit id="scd512dcb51f097b9">
+  <source>This is a problem on our end, not with your search.</source>
+<target>Es un problema de nuestra parte, no de tu búsqueda.</target>
+</trans-unit>
+<trans-unit id="scd1dd6ff53d0d01a">
+  <source>Try again</source>
+<target>Intentar de nuevo</target>
 </trans-unit>
 </body>
 </file>

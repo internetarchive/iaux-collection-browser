@@ -154,6 +154,12 @@ export interface CollectionBrowserDataSourceInterface
   readonly queryErrorMessage?: string;
 
   /**
+   * Whether the most recent search results error was a backend or network
+   * failure (as opposed to the search engine rejecting the query).
+   */
+  readonly queryErrorIsServiceFailure: boolean;
+
+  /**
    * An array of all the tile models whose management checkboxes are checked
    */
   readonly checkedTileModels: TileModel[];
