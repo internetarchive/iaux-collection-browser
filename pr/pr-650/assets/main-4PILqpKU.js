@@ -1689,7 +1689,7 @@
           text-align: center;
         }
       `]}};R([j({type:Object})],va.prototype,`model`,void 0),R([j({type:String})],va.prototype,`mediatype`,void 0),R([j({type:Number})],va.prototype,`itemCount`,void 0),R([j({type:Number})],va.prototype,`viewCount`,void 0),R([j({type:String})],va.prototype,`viewLabel`,void 0),R([j({type:Number})],va.prototype,`favCount`,void 0),R([j({type:Number})],va.prototype,`commentCount`,void 0),R([j({type:Boolean})],va.prototype,`showTvClips`,void 0),R([j({type:Number})],va.prototype,`tvClipCount`,void 0),va=R([A(`tile-stats`),I()],va);var ya=class extends z{constructor(...e){super(...e),this.showInfoButton=!1,this.showTvClips=!1,this.layoutType=`default`}render(){let e=this.model?.title;return E`
-      <div class=${En({container:!0,simple:this.layoutType!=="default","stats-only":this.layoutType===`stats-only`,"snippets-only":this.layoutType===`snippets-only`,minimal:this.layoutType===`minimal`})}>
+      <div class=${En({container:!0,simple:this.layoutType!=="default","stats-only":this.layoutType===`stats-only`,"snippets-only":this.layoutType===`snippets-only`,minimal:this.layoutType===`minimal`,"web-archive":!!this.model?.captureDates})}>
         ${this.infoButtonTemplate}
         <div class="tile-details">
           <div class="item-info">
@@ -1784,6 +1784,11 @@
 
         .simple #title > .truncated {
           -webkit-line-clamp: 2;
+        }
+
+        /* Web archive titles are URLs, so keep the default 3 lines for them */
+        .simple.web-archive #title > .truncated {
+          -webkit-line-clamp: 3;
         }
 
         .simple .created-by > .truncated,
