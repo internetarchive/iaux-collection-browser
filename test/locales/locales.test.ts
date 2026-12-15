@@ -22,13 +22,19 @@ import '../../src/tiles/overlay/text-overlay';
 
 // This package never configures localization. The app that uses it does, once,
 // and this file stands in for that app.
+const localeModules = {
+  es: () => import('../../src/locales/es'),
+  fr: () => import('../../src/locales/fr'),
+  de: () => import('../../src/locales/de'),
+  'pt-BR': () => import('../../src/locales/pt-BR'),
+  ru: () => import('../../src/locales/ru'),
+  'zh-Hans': () => import('../../src/locales/zh-Hans'),
+};
+
 const { setLocale } = configureLocalization({
   sourceLocale: 'en',
-  targetLocales: ['es', 'fr'],
-  loadLocale: locale =>
-    locale === 'fr'
-      ? import('../../src/locales/fr')
-      : import('../../src/locales/es'),
+  targetLocales: ['es', 'fr', 'de', 'pt-BR', 'ru', 'zh-Hans'],
+  loadLocale: locale => localeModules[locale as keyof typeof localeModules](),
 });
 
 /** Ids of the units in `xliff` that have a non-blank target. */
@@ -240,5 +246,25 @@ describe('published fr locale', () => {
     expect(
       text(sortBar.shadowRoot?.querySelector('#sort-dropdown .dropdown-label')),
     ).to.equal('Pertinence');
+  });
+});
+
+describe('published de, pt-BR, ru and zh-Hans locales', () => {
+  afterEach(async () => {
+    await setLocale('en');
+  });
+
+  (['de', 'pt-BR', 'ru', 'zh-Hans'] as const).forEach(locale => {
+    it(`${locale} has exactly the translated units in the XLIFF`, async () => {
+      const module = await localeModules[locale]();
+      const response = await fetch(`/xliff/${locale}.xlf`);
+      expect(response.ok).to.be.true;
+      const ids = translatedIds(await response.text());
+
+      expect(ids).to.not.be.empty;
+      expect(Object.keys(module.templates).sort()).to.deep.equal(
+        [...ids].sort(),
+      );
+    });
   });
 });
