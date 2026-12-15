@@ -2616,6 +2616,16 @@ export class CollectionBrowser
   }
 
   /**
+   * The layout type to apply to result tiles. Web Archives results always use
+   * the minimal layout, since none of the tile stats apply to them.
+   */
+  private get effectiveTileLayoutType(): LayoutType {
+    return this.profileElement === 'web_archives'
+      ? 'minimal'
+      : this.tileLayoutType;
+  }
+
+  /**
    * Refreshes all visible result cells in the infinite scroller.
    */
   refreshVisibleResults(): void {
@@ -2680,7 +2690,7 @@ export class CollectionBrowser
         .suppressBlurring=${this.shouldSuppressTileBlurring}
         .isManageView=${this.isManageView}
         .tileActions=${this.tileActions}
-        .layoutType=${this.tileLayoutType}
+        .layoutType=${this.effectiveTileLayoutType}
         ?showTvClips=${isTVSearch || isTVCollection}
         ?enableHoverPane=${true}
         ?useLocalTime=${shouldUseLocalTime}

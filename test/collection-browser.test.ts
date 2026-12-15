@@ -20,6 +20,7 @@ import {
   analyticsCategories,
 } from '../src/utils/analytics-events';
 import type { TileDispatcher } from '../src/tiles/tile-dispatcher';
+import type { ItemTile } from '../src/tiles/grid/item-tile';
 import type { CollectionFacets } from '../src/collection-facets';
 import type { EmptyPlaceholder } from '../src/empty-placeholder';
 import type { SortFilterBar } from '../src/sort-filter-bar/sort-filter-bar';
@@ -2192,6 +2193,64 @@ describe('Collection Browser', () => {
       el.dataSource.getTileModelAt(0)?.captureDates?.length,
       'capture dates',
     ).to.equal(1);
+  });
+
+  it('uses minimal tile layout only on the web archives profile tab', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser
+        .searchService=${searchService}
+        .withinProfile=${'@foo'}
+        .profileElement=${'web_archives'}
+        .tileLayoutType=${'stats-only'}
+      >
+      </collection-browser>`,
+    );
+
+    el.baseQuery = 'web-archive';
+    await el.updateComplete;
+    await el.initialSearchComplete;
+    await nextTick();
+
+    const get_rendered_tile = async () => {
+      const dispatcher = el.shadowRoot
+        ?.querySelector('infinite-scroller')
+        ?.shadowRoot?.querySelector('tile-dispatcher') as TileDispatcher;
+      expect(dispatcher, 'tile dispatcher').to.exist;
+      await dispatcher.updateComplete;
+      const item_tile = dispatcher.shadowRoot?.querySelector(
+        'item-tile',
+      ) as ItemTile;
+      expect(item_tile, 'item tile').to.exist;
+      await item_tile.updateComplete;
+      return { dispatcher, item_tile };
+    };
+
+    // Web archives overrides the host-provided layout and drops the stats
+    let { dispatcher, item_tile } = await get_rendered_tile();
+    expect(dispatcher.layoutType).to.equal('minimal');
+    expect(item_tile.shadowRoot?.querySelector('tile-stats')).not.to.exist;
+    expect(item_tile.shadowRoot?.querySelector('.capture-dates')).to.exist;
+
+    // Switching to another tab restores the host-provided layout
+    el.profileElement = 'uploads';
+    await el.updateComplete;
+    await el.initialSearchComplete;
+    await nextTick();
+
+    ({ dispatcher, item_tile } = await get_rendered_tile());
+    expect(dispatcher.layoutType).to.equal('stats-only');
+    expect(item_tile.shadowRoot?.querySelector('tile-stats')).to.exist;
+
+    // And switching back hides the stats again
+    el.profileElement = 'web_archives';
+    await el.updateComplete;
+    await el.initialSearchComplete;
+    await nextTick();
+
+    ({ dispatcher, item_tile } = await get_rendered_tile());
+    expect(dispatcher.layoutType).to.equal('minimal');
+    expect(item_tile.shadowRoot?.querySelector('tile-stats')).not.to.exist;
   });
 
   it('shows dropdown accordion in facet sidebar when opt-in strategy is specified', async () => {
