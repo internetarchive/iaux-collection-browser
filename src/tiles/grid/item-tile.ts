@@ -54,6 +54,7 @@ export class ItemTile extends BaseTileComponent {
       'stats-only': this.layoutType === 'stats-only',
       'snippets-only': this.layoutType === 'snippets-only',
       minimal: this.layoutType === 'minimal',
+      'web-archive': !!this.model?.captureDates,
     });
 
     return html`
@@ -302,6 +303,11 @@ export class ItemTile extends BaseTileComponent {
 
         .simple #title > .truncated {
           -webkit-line-clamp: 2;
+        }
+
+        /* Web archive titles are URLs, so keep the default 3 lines for them */
+        .simple.web-archive #title > .truncated {
+          -webkit-line-clamp: 3;
         }
 
         .simple .created-by > .truncated,
