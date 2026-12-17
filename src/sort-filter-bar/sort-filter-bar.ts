@@ -7,8 +7,11 @@ import {
   TemplateResult,
 } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
-import { msg, str } from '@lit/localize';
-import type { IaDropdown, optionInterface } from '@internetarchive/ia-dropdown';
+import { localized, msg, str } from '@lit/localize';
+import type {
+  IADropdown,
+  OptionInterface,
+} from '@internetarchive/elements/ia-dropdown/ia-dropdown';
 import type { SortDirection } from '@internetarchive/search-service';
 import {
   CollectionDisplayMode,
@@ -28,12 +31,13 @@ import { listIcon } from './img/list';
 import { compactIcon } from './img/compact';
 import { srOnlyStyle } from '../styles/sr-only';
 
-import '@internetarchive/ia-dropdown';
+import '@internetarchive/elements/ia-dropdown/ia-dropdown';
 import './alpha-bar';
 
 type AlphaSelector = 'creator' | 'title';
 
 @customElement('sort-filter-bar')
+@localized()
 export class SortFilterBar extends LitElement {
   /** Which display mode the tiles are being rendered with (grid/list-detail/list-compact) */
   @property({ type: String }) displayMode?: CollectionDisplayMode;
@@ -102,34 +106,37 @@ export class SortFilterBar extends LitElement {
 
   /** The single, consolidated dropdown component containing all available options */
   @query('#sort-dropdown')
-  private sortOptionsDropdown!: IaDropdown;
+  private sortOptionsDropdown!: IADropdown;
 
   render() {
     return html`
       <div id="container">
-        <section id="sort-bar" aria-label="Sorting options">
-          <slot name="sort-options-left"></slot>
-          <div id="sort-options">
-            ${!this.enableSortOptionsSlot
-              ? html`
-                  <div class="sort-direction-container">
-                    ${this.sortDirectionSelectorTemplate}
-                  </div>
-                  <span class="sort-by-text">${msg('Sort by:')}</span>
-                  <div id="sort-selector-container">
-                    ${this.sortSelectorTemplate}
-                  </div>
-                `
-              : html`<slot name="sort-options"></slot>`}
-          </div>
-          <slot name="sort-options-right"></slot>
+        <div id="sort-bar-row">
+          <section id="sort-bar" aria-label=${msg('Sorting options')}>
+            <slot name="sort-options-left"></slot>
+            <div id="sort-options">
+              ${!this.enableSortOptionsSlot
+                ? html`
+                    <div class="sort-direction-container">
+                      ${this.sortDirectionSelectorTemplate}
+                    </div>
+                    <span class="sort-by-text">${msg('Sort by:')}</span>
+                    <div id="sort-selector-container">
+                      ${this.sortSelectorTemplate}
+                    </div>
+                  `
+                : html`<slot name="sort-options"></slot>`}
+            </div>
+            <slot name="sort-options-right"></slot>
 
-          ${this.suppressDisplayModes
-            ? nothing
-            : html`<div id="display-style-selector">
-                ${this.displayOptionTemplate}
-              </div>`}
-        </section>
+            ${this.suppressDisplayModes
+              ? nothing
+              : html`<div id="display-style-selector">
+                  ${this.displayOptionTemplate}
+                </div>`}
+          </section>
+          <slot name="sort-bar-end"></slot>
+        </div>
 
         ${this.dropdownBackdropVisible ? this.dropdownBackdrop : nothing}
         ${this.alphaBarTemplate}
@@ -289,10 +296,10 @@ export class SortFilterBar extends LitElement {
   private getSortDropdown(options: {
     displayName: string;
     id: string;
-    dropdownOptions: optionInterface[];
+    dropdownOptions: OptionInterface[];
     selectedOption?: string;
     selected: boolean;
-    onOptionSelected?: (e: CustomEvent<{ option: optionInterface }>) => void;
+    onOptionSelected?: (e: CustomEvent<{ option: OptionInterface }>) => void;
     onDropdownClick?: (e: PointerEvent) => void;
   }): TemplateResult {
     return html`
@@ -320,7 +327,7 @@ export class SortFilterBar extends LitElement {
   }
 
   /** Generates a single dropdown option object for the given sort field */
-  private getDropdownOption(sortField: SortField): optionInterface {
+  private getDropdownOption(sortField: SortField): OptionInterface {
     return {
       id: sortField,
       label: html`
@@ -332,7 +339,7 @@ export class SortFilterBar extends LitElement {
   }
 
   /** Handler for when a new sort dropdown option is selected */
-  private sortOptionSelected(e: CustomEvent<{ option: optionInterface }>) {
+  private sortOptionSelected(e: CustomEvent<{ option: OptionInterface }>) {
     this.dropdownBackdropVisible = false;
 
     const sortField = e.detail.option.id as SortField;
@@ -361,7 +368,7 @@ export class SortFilterBar extends LitElement {
               this.displayMode = 'grid';
             }}
             class=${this.displayMode === 'grid' ? 'active' : ''}
-            title="Tile view"
+            title=${msg('Tile view')}
             data-testid="grid-button"
           >
             ${tileIcon}
@@ -374,7 +381,7 @@ export class SortFilterBar extends LitElement {
               this.displayMode = 'list-detail';
             }}
             class=${this.displayMode === 'list-detail' ? 'active' : ''}
-            title="List view"
+            title=${msg('List view')}
             data-testid="list-detail-button"
           >
             ${listIcon}
@@ -387,7 +394,7 @@ export class SortFilterBar extends LitElement {
               this.displayMode = 'list-compact';
             }}
             class=${this.displayMode === 'list-compact' ? 'active' : ''}
-            title="Compact list view"
+            title=${msg('Compact list view')}
             data-testid="list-compact-button"
           >
             ${compactIcon}
@@ -492,7 +499,7 @@ export class SortFilterBar extends LitElement {
     return html` <alpha-bar
       .selectedLetter=${this.selectedTitleFilter}
       .letterCounts=${this.prefixFilterCountMap?.title}
-      ariaLandmarkLabel="Filter by title letter"
+      ariaLandmarkLabel=${msg('Filter by title letter')}
       @letterChanged=${this.titleLetterChanged}
     ></alpha-bar>`;
   }
@@ -501,7 +508,7 @@ export class SortFilterBar extends LitElement {
     return html` <alpha-bar
       .selectedLetter=${this.selectedCreatorFilter}
       .letterCounts=${this.prefixFilterCountMap?.creator}
-      ariaLandmarkLabel="Filter by creator letter"
+      ariaLandmarkLabel=${msg('Filter by creator letter')}
       @letterChanged=${this.creatorLetterChanged}
     ></alpha-bar>`;
   }
@@ -572,13 +579,28 @@ export class SortFilterBar extends LitElement {
           position: relative;
         }
 
-        #sort-bar {
+        /*
+         * The sort-bar-end slot shares this row with the sort bar but sits
+         * outside its "Sorting options" landmark. When the slotted content
+         * doesn't fit beside the sort controls, it wraps onto its own line at
+         * the right rather than overflowing the row.
+         */
+        #sort-bar-row {
           display: flex;
-          justify-content: flex-start;
+          flex-wrap: wrap;
+          justify-content: flex-end;
           align-items: center;
           padding-bottom: 1px;
           border-bottom: 1px solid #2c2c2c;
           font-size: 1.4rem;
+        }
+
+        #sort-bar {
+          flex: auto;
+          min-width: 0;
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
         }
 
         #sort-options {

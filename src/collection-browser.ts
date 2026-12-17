@@ -9,7 +9,7 @@ import {
 } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { msg } from '@lit/localize';
+import { localized, msg } from '@lit/localize';
 
 import type { AnalyticsManagerInterface } from '@internetarchive/analytics-manager';
 import type {
@@ -75,6 +75,7 @@ import { updateSelectedFacetBucket } from './utils/facet-utils';
 import chevronIcon from './assets/img/icons/chevron';
 import { srOnlyStyle } from './styles/sr-only';
 import { sha1 } from './utils/sha1';
+import { getLocale } from './utils/get-locale';
 import type { PlaceholderType } from './empty-placeholder';
 import type { ManageBar } from './manage/manage-bar';
 import type { SmartFacetBar } from './collection-facets/smart-facets/smart-facet-bar';
@@ -91,6 +92,7 @@ import './circular-activity-indicator';
 import './collection-facets/smart-facets/smart-facet-bar';
 
 @customElement('collection-browser')
+@localized()
 export class CollectionBrowser
   extends LitElement
   implements
@@ -307,7 +309,8 @@ export class CollectionBrowser
    */
   @property({ type: String }) tileLayoutType: LayoutType = 'default';
 
-  @property({ type: String }) manageViewLabel = 'Select items to remove';
+  /** Label for the manage bar. Defaults to the manage bar's own localized label. */
+  @property({ type: String }) manageViewLabel?: string;
 
   /** Whether to replace the default sort options with a slot for customization (default: false) */
   @property({ type: Boolean }) enableSortOptionsSlot = false;
@@ -866,14 +869,18 @@ export class CollectionBrowser
     const shouldShowSearching =
       this.searchResultsLoading || this.totalResults === undefined;
     const classes = classMap({ filtered: this.hasActiveFilters });
-    const resultsCount = this.totalResults?.toLocaleString();
-    const resultsLabel = this.totalResults === 1 ? 'Result' : 'Results';
+    const resultsCount =
+      this.totalResults === undefined
+        ? undefined
+        : new Intl.NumberFormat(getLocale()).format(this.totalResults);
+    const resultsLabel =
+      this.totalResults === 1 ? msg('Result') : msg('Results');
 
     // Added data-testid for Playwright testing
     return html`
       <div id="results-total" class=${classes} data-testid="results-total">
         <span id="big-results-count">
-          ${shouldShowSearching ? html`Searching&hellip;` : resultsCount}
+          ${shouldShowSearching ? msg('Searching…') : resultsCount}
         </span>
         <span id="big-results-label">
           ${shouldShowSearching ? nothing : resultsLabel}
@@ -909,10 +916,17 @@ export class CollectionBrowser
             ? this.manageBarTemplate
             : this.sortFilterBarTemplate}
           <slot name="cb-results"></slot>
-          ${this.displayMode === `list-compact` && this.totalResults
-            ? this.listHeaderTemplate
-            : nothing}
-          ${this.suppressResultTiles ? nothing : this.infiniteScrollerTemplate}
+          <div id="results-body">
+            <slot name="results-aside"></slot>
+            <div id="results-main">
+              ${this.displayMode === `list-compact` && this.totalResults
+                ? this.listHeaderTemplate
+                : nothing}
+              ${this.suppressResultTiles
+                ? nothing
+                : this.infiniteScrollerTemplate}
+            </div>
+          </div>
         </section>
       </div>
     `;
@@ -925,7 +939,7 @@ export class CollectionBrowser
     return html`<infinite-scroller
       class=${this.infiniteScrollerClasses}
       itemCount=${this.placeholderType ? 0 : nothing}
-      ariaLandmarkLabel="Search results"
+      ariaLandmarkLabel=${msg('Search results')}
       .estimatedCellHeight=${this.estimatedTileHeight}
       .minBufferMarginCells=${this.pageSize}
       .cellProvider=${this}
@@ -1015,6 +1029,7 @@ export class CollectionBrowser
         <slot name="sort-options-left" slot="sort-options-left"></slot>
         <slot name="sort-options" slot="sort-options"></slot>
         <slot name="sort-options-right" slot="sort-options-right"></slot>
+        <slot name="sort-bar-end" slot="sort-bar-end"></slot>
       </sort-filter-bar>
     `;
   }
@@ -1634,7 +1649,7 @@ export class CollectionBrowser
       mobile,
     });
 
-    const buttonText = mobile ? 'Clear all' : 'Clear all filters';
+    const buttonText = mobile ? msg('Clear all') : msg('Clear all filters');
 
     return html`
       <div class="clear-filters-btn-row">
@@ -1783,14 +1798,15 @@ export class CollectionBrowser
   }
 
   updated(changed: PropertyValues) {
-    if (changed.has('placeholderType') && this.placeholderType === null) {
-      if (!this.leftColIntersectionObserver) {
-        this.setupLeftColumnScrollListeners();
-      }
-      if (!this.facetsIntersectionObserver) {
-        this.setupFacetsScrollListeners();
-      }
-      this.updateLeftColumnHeight();
+    // The scroll sentinels are re-created whenever the results template is
+    // re-rendered after a placeholder, or the layout switches between mobile and
+    // desktop, so the observers need to be pointed at the new ones.
+    if (
+      (changed.has('placeholderType') || changed.has('mobileView')) &&
+      this.placeholderType === null &&
+      this.isConnected
+    ) {
+      this.setupScrollListeners();
     }
 
     if (changed.has('analyticsHandler') && !this.layoutSizeAnalyticsSent) {
@@ -1934,6 +1950,12 @@ export class CollectionBrowser
     super.connectedCallback?.();
     this.setupStateRestorationObserver();
     this.setupResizeObserver();
+
+    // If we are being re-attached after having been rendered already (e.g., moved
+    // to a different tab), restore the scroll listeners torn down on disconnect.
+    if (this.hasUpdated && this.placeholderType === null) {
+      this.setupScrollListeners();
+    }
   }
 
   disconnectedCallback(): void {
@@ -1949,9 +1971,7 @@ export class CollectionBrowser
       this.deferredFetchTimer = 0;
     }
 
-    this.leftColIntersectionObserver?.disconnect();
-    this.facetsIntersectionObserver?.disconnect();
-    window.removeEventListener('resize', this.updateLeftColumnHeight);
+    this.teardownScrollListeners();
   }
 
   handleResize(entry: ResizeObserverEntry): void {
@@ -2016,6 +2036,28 @@ export class CollectionBrowser
     this.dataSource.handleFacetReadinessChange(
       desktopFacetsReady || mobileFacetsReady,
     );
+  }
+
+  /**
+   * (Re-)creates the left column & facet scroll listeners, so that they observe
+   * the sentinels currently in the DOM, and brings the left column height up to date.
+   */
+  private setupScrollListeners(): void {
+    this.teardownScrollListeners();
+    this.setupLeftColumnScrollListeners();
+    this.setupFacetsScrollListeners();
+    this.updateLeftColumnHeight();
+  }
+
+  /**
+   * Disconnects and clears the left column & facet scroll listeners.
+   */
+  private teardownScrollListeners(): void {
+    this.leftColIntersectionObserver?.disconnect();
+    this.leftColIntersectionObserver = undefined;
+    this.facetsIntersectionObserver?.disconnect();
+    this.facetsIntersectionObserver = undefined;
+    window.removeEventListener('resize', this.updateLeftColumnHeight);
   }
 
   /**
@@ -2795,6 +2837,23 @@ export class CollectionBrowser
 
         .mobile #results {
           padding: 5px 5px 0;
+        }
+
+        /*
+         * The results sit in a row with the optional results-aside slot, which
+         * lays out beside them as a flex item and takes its own width and spacing.
+         * The aside comes first in the DOM so keyboard and screen reader users
+         * reach it before the infinitely scrolling tiles, but it shows on the right.
+         */
+        #results-body {
+          display: flex;
+          align-items: flex-start;
+        }
+
+        #results-main {
+          order: -1;
+          flex: 1;
+          min-width: 0;
         }
 
         #left-column {

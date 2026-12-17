@@ -1,6 +1,7 @@
-import { aTimeout, expect, fixture } from '@open-wc/testing';
+import { aTimeout, expect, fixture, waitUntil } from '@open-wc/testing';
 import { html } from 'lit';
 import sinon from 'sinon';
+import { sendKeys } from '@web/test-runner-commands';
 import type { InfiniteScroller } from '@internetarchive/infinite-scroller';
 import { FilterConstraint, SearchType } from '@internetarchive/search-service';
 import type { IAHistogramDateRange } from '@internetarchive/elements/ia-histogram-date-range/ia-histogram-date-range';
@@ -1460,6 +1461,157 @@ describe('Collection Browser', () => {
     infiniteScroller.scrollToCell = oldScrollToCell;
   });
 
+  it('keeps resizing the left column after being detached and re-attached', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser .searchService=${searchService}>
+      </collection-browser>`,
+    );
+
+    el.baseQuery = 'collection:foo';
+    await el.updateComplete;
+    await nextTick();
+
+    // Boolean assertions on the observers keep failure messages from trying
+    // to serialize IntersectionObserver objects.
+    const oldLeftColObserver = (el as any).leftColIntersectionObserver;
+    const oldFacetsObserver = (el as any).facetsIntersectionObserver;
+    expect(!!oldLeftColObserver, 'initial left col observer').to.be.true;
+    expect(!!oldFacetsObserver, 'initial facets observer').to.be.true;
+
+    // Move the component elsewhere in the DOM, as when switching tabs
+    const parent = el.parentElement as HTMLElement;
+    el.remove();
+    expect(!(el as any).leftColIntersectionObserver, 'left col cleared').to.be
+      .true;
+    expect(!(el as any).facetsIntersectionObserver, 'facets cleared').to.be
+      .true;
+    parent.appendChild(el);
+    await el.updateComplete;
+
+    const newLeftColObserver = (el as any).leftColIntersectionObserver;
+    const newFacetsObserver = (el as any).facetsIntersectionObserver;
+    expect(!!newLeftColObserver, 'new left col observer').to.be.true;
+    expect(newLeftColObserver !== oldLeftColObserver, 'left col replaced').to.be
+      .true;
+    expect(!!newFacetsObserver, 'new facets observer').to.be.true;
+    expect(newFacetsObserver !== oldFacetsObserver, 'facets replaced').to.be
+      .true;
+
+    // The window resize listener should be active again too
+    const leftColumn = el.shadowRoot?.querySelector(
+      '#left-column',
+    ) as HTMLElement;
+    expect(leftColumn, 'left column').to.exist;
+    leftColumn.style.height = '1px';
+    window.dispatchEvent(new Event('resize'));
+    expect(leftColumn.style.height).not.to.equal('1px');
+  });
+
+  it('observes the current scroll sentinels after results are re-rendered', async () => {
+    const observeSpy = sinon.spy(IntersectionObserver.prototype, 'observe');
+    try {
+      const searchService = new MockSearchService();
+      const el = await fixture<CollectionBrowser>(
+        html`<collection-browser .searchService=${searchService}>
+        </collection-browser>`,
+      );
+      const getSentinel = (id: string) =>
+        el.shadowRoot?.querySelector(`#${id}`) as HTMLElement;
+
+      el.baseQuery = 'collection:foo';
+      await el.updateComplete;
+      await el.initialSearchComplete;
+      await nextTick();
+      const oldSentinel = getSentinel('left-column-scroll-sentinel');
+      expect(oldSentinel, 'initial sentinel').to.exist;
+
+      // A search with no results swaps in the placeholder...
+      el.baseQuery = 'no-results';
+      await el.updateComplete;
+      await el.initialSearchComplete;
+      await nextTick();
+      expect(el.shadowRoot?.querySelector('empty-placeholder')).to.exist;
+
+      // ...and a search with results renders the columns afresh
+      el.baseQuery = 'collection:foo';
+      await el.updateComplete;
+      await el.initialSearchComplete;
+      await nextTick();
+
+      const leftColSentinel = getSentinel('left-column-scroll-sentinel');
+      const facetsSentinel = getSentinel('facets-scroll-sentinel');
+      expect(leftColSentinel !== oldSentinel, 'sentinel re-created').to.be.true;
+      const observed = observeSpy.getCalls().map(call => call.args[0]);
+      expect(observed.includes(leftColSentinel), 'left col sentinel observed')
+        .to.be.true;
+      expect(observed.includes(facetsSentinel), 'facets sentinel observed').to
+        .be.true;
+    } finally {
+      observeSpy.restore();
+    }
+  });
+
+  it('observes the facets sentinel after switching from mobile to desktop', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser .searchService=${searchService}>
+      </collection-browser>`,
+    );
+    el.baseQuery = 'collection:foo';
+    await el.updateComplete;
+    await nextTick();
+
+    (el as any).mobileView = true;
+    await el.updateComplete;
+    expect(el.shadowRoot?.querySelector('#facets-scroll-sentinel')).not.to
+      .exist;
+
+    const observeSpy = sinon.spy(IntersectionObserver.prototype, 'observe');
+    try {
+      (el as any).mobileView = false;
+      await el.updateComplete;
+
+      const facetsSentinel = el.shadowRoot?.querySelector(
+        '#facets-scroll-sentinel',
+      );
+      expect(facetsSentinel, 'facets sentinel').to.exist;
+      const observed = observeSpy.getCalls().map(call => call.args[0]);
+      expect(observed.includes(facetsSentinel as Element)).to.be.true;
+    } finally {
+      observeSpy.restore();
+    }
+  });
+
+  it('defers setting up scroll listeners until re-attached when updated while detached', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser .searchService=${searchService}>
+      </collection-browser>`,
+    );
+    el.baseQuery = 'collection:foo';
+    await el.updateComplete;
+    await nextTick();
+
+    const parent = el.parentElement as HTMLElement;
+    el.remove();
+
+    // Results re-rendered while detached should not set up any listeners
+    (el as any).placeholderType = 'no-results';
+    await el.updateComplete;
+    (el as any).placeholderType = null;
+    await el.updateComplete;
+    expect(
+      !(el as any).leftColIntersectionObserver,
+      'no observer while detached',
+    ).to.be.true;
+
+    parent.appendChild(el);
+    await el.updateComplete;
+    expect(!!(el as any).leftColIntersectionObserver, 'observer on re-attach')
+      .to.be.true;
+  });
+
   it('shows mobile facets in mobile view', async () => {
     const searchService = new MockSearchService();
     const el = await fixture<CollectionBrowser>(
@@ -2480,6 +2632,94 @@ describe('Collection Browser', () => {
 
     const infiniteScroller = el.shadowRoot?.querySelector('infinite-scroller');
     expect(infiniteScroller).not.to.exist;
+  });
+
+  it('lays out results-aside content beside the result tiles', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser .searchService=${searchService}>
+        <div slot="results-aside" id="aside" style="width: 200px">Aside</div>
+      </collection-browser>`,
+    );
+
+    el.baseQuery = 'collection:foo';
+    await el.updateComplete;
+    await el.initialSearchComplete;
+
+    const resultsBody = el.shadowRoot?.querySelector('#results-body');
+    const asideSlot = resultsBody?.querySelector(
+      'slot[name="results-aside"]',
+    ) as HTMLSlotElement;
+    const scroller = resultsBody?.querySelector(
+      '#results-main > infinite-scroller',
+    ) as HTMLElement;
+    const aside = el.querySelector('#aside') as HTMLElement;
+    const assignedIds = asideSlot?.assignedElements().map(e => e.id);
+
+    expect(assignedIds).to.deep.equal(['aside']);
+    expect(scroller).to.exist;
+
+    // The aside sits to the right of the tiles, sharing the results row
+    const scrollerRect = scroller.getBoundingClientRect();
+    const asideRect = aside.getBoundingClientRect();
+    expect(asideRect.left).to.be.at.least(scrollerRect.right);
+    expect(asideRect.top).to.be.at.most(scrollerRect.bottom);
+  });
+
+  it('puts results-aside content before the result tiles in tab order', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser
+        .searchService=${searchService}
+        .baseNavigationUrl=${''}
+      >
+        <button slot="cb-results" id="before-results">Before</button>
+        <button slot="results-aside" id="aside-button">Aside</button>
+      </collection-browser>`,
+    );
+
+    el.baseQuery = 'collection:foo';
+    await el.updateComplete;
+    await el.initialSearchComplete;
+
+    // Wait until the first tile has a link that Tab could land on
+    await waitUntil(
+      () =>
+        el.shadowRoot
+          ?.querySelector('infinite-scroller')
+          ?.shadowRoot?.querySelector('tile-dispatcher')
+          ?.shadowRoot?.querySelector('a[href]'),
+      'tile link never rendered',
+    );
+
+    // Tabbing from just above the results reaches the aside before any tile
+    (el.querySelector('#before-results') as HTMLButtonElement).focus();
+    await sendKeys({ press: 'Tab' });
+    expect(document.activeElement?.id).to.equal('aside-button');
+  });
+
+  it('forwards sort-bar-end content into the sort bar', async () => {
+    const searchService = new MockSearchService();
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser .searchService=${searchService}>
+        <button slot="sort-bar-end" id="end-button">End</button>
+      </collection-browser>`,
+    );
+
+    el.baseQuery = 'collection:foo';
+    await el.updateComplete;
+    await el.initialSearchComplete;
+
+    const sortBar = el.shadowRoot?.querySelector(
+      'sort-filter-bar',
+    ) as SortFilterBar;
+    const forwardingSlot = sortBar?.querySelector(
+      'slot[name="sort-bar-end"]',
+    ) as HTMLSlotElement;
+    const assignedIds = forwardingSlot?.assignedElements().map(e => e.id);
+
+    expect(forwardingSlot?.slot).to.equal('sort-bar-end');
+    expect(assignedIds).to.deep.equal(['end-button']);
   });
 
   it('fetch larger result on search page for admin user to manage items', async () => {
