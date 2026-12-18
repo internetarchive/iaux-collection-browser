@@ -306,6 +306,9 @@ export class CollectionBrowser
   /**
    * The simplified layout to apply to grid-mode tiles, if any. See
    * `LayoutType` for available options. Has no effect on list display modes.
+   *
+   * Ignored when `profileElement` is `web_archives`: those tiles always use
+   * the `minimal` layout, since none of the tile stats apply to them.
    */
   @property({ type: String }) tileLayoutType: LayoutType = 'default';
 
