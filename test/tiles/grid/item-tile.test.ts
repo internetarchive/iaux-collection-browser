@@ -517,4 +517,31 @@ describe('Item Tile', () => {
     const reviewBlock = el.shadowRoot?.querySelector('review-block');
     expect(reviewBlock).not.to.exist;
   });
+
+  it('keeps 3-line titles for web archive tiles in minimal layout', async () => {
+    const get_title_clamp = (el: ItemTile) => {
+      const title = el.shadowRoot?.querySelector('#title > .truncated');
+      expect(title).to.exist;
+      return getComputedStyle(title!).getPropertyValue('-webkit-line-clamp');
+    };
+
+    const web_archive_tile = await fixture<ItemTile>(
+      html`<item-tile
+        .model=${{
+          title: 'https://example.com/',
+          captureDates: [new Date(2018, 4, 12)],
+        }}
+        .layoutType=${'minimal'}
+      ></item-tile>`,
+    );
+    expect(get_title_clamp(web_archive_tile)).to.equal('3');
+
+    const item_tile = await fixture<ItemTile>(
+      html`<item-tile
+        .model=${{ title: 'Some item' }}
+        .layoutType=${'minimal'}
+      ></item-tile>`,
+    );
+    expect(get_title_clamp(item_tile)).to.equal('2');
+  });
 });
