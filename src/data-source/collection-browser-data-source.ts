@@ -35,6 +35,21 @@ import { sha1 } from '../utils/sha1';
 import { mergeSelectedFacets } from '../utils/facet-utils';
 import { dateFilterField } from '../utils/date-filter-field';
 
+function stableStringify(value: unknown): string {
+  if (value === null || typeof value !== 'object') {
+    return JSON.stringify(value) ?? 'null';
+  }
+  if (Array.isArray(value)) {
+    return `[${value.map(item => stableStringify(item)).join(',')}]`;
+  }
+  const entries = Object.entries(value as Record<string, unknown>)
+    .filter(([, v]) => v !== undefined)
+    .sort(([a], [b]) => a.localeCompare(b));
+  return `{${entries
+    .map(([k, v]) => `${JSON.stringify(k)}:${stableStringify(v)}`)
+    .join(',')}}`;
+}
+
 export class CollectionBrowserDataSource
   implements CollectionBrowserDataSourceInterface
 {
@@ -71,6 +86,34 @@ export class CollectionBrowserDataSource
    * If this changes, we need to load new results.
    */
   private previousQueryKey: string = '';
+
+  /**
+   * A record of the facet query key for the currently cached or in-flight aggregations.
+   * Excludes sort fields so sort-only changes can reuse facet counts.
+   */
+  private previousFacetQueryKey: string = '';
+
+  /**
+   * Serialized internalFilters associated with the currently cached or in-flight aggregations.
+   */
+  private previousFacetInternalFilters: string = '';
+
+  /**
+   * The searchService instance associated with the currently cached or in-flight aggregations.
+   */
+  private previousFacetSearchService?: CollectionBrowserSearchInterface['searchService'];
+
+  /**
+   * Whether a successful facet response has been stored for `previousFacetQueryKey`,
+   * even if the backend returned an empty aggregations object.
+   */
+  private hasCachedFacets = false;
+
+  /**
+   * Promise for the currently in-flight facet fetch, if any, so sort-only
+   * query changes can keep awaiting it in `initialSearchComplete`.
+   */
+  private _inFlightFacetsPromise?: Promise<void>;
 
   /**
    * Whether the initial page of search results for the current query state
@@ -247,12 +290,10 @@ export class CollectionBrowserDataSource
   }
 
   /**
-   * @inheritdoc
+   * Clears result/page state without discarding cached or in-flight facets.
    */
-  reset(): void {
+  private resetResultState(preserveFacetFetches = false): void {
     this.pages = {};
-    this.aggregations = {};
-    this.histogramAggregation = undefined;
     this.pageElements = undefined;
     this.parentCollections = [];
     this.previousQueryKey = '';
@@ -262,12 +303,31 @@ export class CollectionBrowserDataSource
     this.numTileModels = 0;
     this.endOfDataReached = false;
     this.queryInitialized = false;
-    this.facetsLoading = false;
 
-    // Invalidate any fetches in progress
-    this.fetchesInProgress.clear();
+    if (preserveFacetFetches) {
+      this.fetchesInProgress.forEach(key => {
+        if (!key.startsWith('facets-')) this.fetchesInProgress.delete(key);
+      });
+    } else {
+      this.fetchesInProgress.clear();
+    }
 
     this.setTotalResultCount(0);
+  }
+
+  /**
+   * @inheritdoc
+   */
+  reset(): void {
+    this.resetResultState(false);
+    this.aggregations = {};
+    this.histogramAggregation = undefined;
+    this.facetsLoading = false;
+    this.hasCachedFacets = false;
+    this._inFlightFacetsPromise = undefined;
+    this.previousFacetQueryKey = '';
+    this.previousFacetInternalFilters = '';
+    this.previousFacetSearchService = undefined;
     this.requestHostUpdate();
   }
 
@@ -426,7 +486,25 @@ export class CollectionBrowserDataSource
     // Don't react to the change if fetches are suppressed for this data source
     if (this.suppressFetches) return;
 
-    this.reset();
+    const { facetFetchQueryKey, internalFiltersKey } = this;
+    const { searchService } = this.host;
+    const sameFacetScope =
+      this.previousFacetQueryKey !== '' &&
+      facetFetchQueryKey === this.previousFacetQueryKey &&
+      internalFiltersKey === this.previousFacetInternalFilters &&
+      searchService === this.previousFacetSearchService;
+    const hasReusableFacets =
+      this.hasCachedFacets ||
+      Object.keys(this.aggregations ?? {}).length > 0 ||
+      this.fetchesInProgress.has(facetFetchQueryKey);
+    const preserveFacets = sameFacetScope && hasReusableFacets;
+
+    if (preserveFacets) {
+      this.resetResultState(true);
+      this.requestHostUpdate();
+    } else {
+      this.reset();
+    }
 
     // Reset the `initialSearchComplete` promise with a new value for the imminent search
     let initialSearchCompleteResolver: (value: boolean) => void;
@@ -436,10 +514,12 @@ export class CollectionBrowserDataSource
 
     // Fire the initial page & facet requests
     this.queryInitialized = true;
-    await Promise.all([
-      this.doInitialPageFetch(),
-      this.canFetchFacets ? this.fetchFacets() : null,
-    ]);
+    const facetsPromise = this.canFetchFacets
+      ? this.fetchFacets()
+      : preserveFacets
+        ? (this._inFlightFacetsPromise ?? null)
+        : null;
+    await Promise.all([this.doInitialPageFetch(), facetsPromise]);
 
     // Resolve the `initialSearchComplete` promise for this search
     initialSearchCompleteResolver!(true);
@@ -475,7 +555,7 @@ export class CollectionBrowserDataSource
 
     // Don't fetch facets again if they are already fetched or pending
     const facetsAlreadyFetched =
-      Object.keys(this.aggregations ?? {}).length > 0;
+      this.hasCachedFacets || Object.keys(this.aggregations ?? {}).length > 0;
     if (this.facetsLoading || facetsAlreadyFetched) return false;
 
     return true;
@@ -728,6 +808,10 @@ export class CollectionBrowserDataSource
     const profileKey = `pf;${this.host.withinProfile}--pe;${this.host.profileElement}`;
     const pageTarget = this.host.withinCollection ?? profileKey;
     return `facets-fq:${this.fullQuery}-pt:${pageTarget}-st:${this.effectiveSearchType}`;
+  }
+
+  private get internalFiltersKey(): string {
+    return stableStringify(this.host.internalFilters ?? {});
   }
 
   /**
@@ -1016,13 +1100,27 @@ export class CollectionBrowserDataSource
    * Fires a backend request to fetch a set of aggregations (representing UI facets) for
    * the current search state.
    */
-  private async fetchFacets(): Promise<void> {
-    const trimmedQuery = this.host.baseQuery?.trim();
-    if (!this.canPerformSearch) return;
+  private fetchFacets(): Promise<void> {
+    if (!this.canPerformSearch) return Promise.resolve();
+    if (this.fetchesInProgress.has(this.facetFetchQueryKey)) {
+      return this._inFlightFacetsPromise ?? Promise.resolve();
+    }
+    const promise = this.runFetchFacets().finally(() => {
+      if (this._inFlightFacetsPromise === promise) {
+        this._inFlightFacetsPromise = undefined;
+      }
+    });
+    this._inFlightFacetsPromise = promise;
+    return promise;
+  }
 
+  private async runFetchFacets(): Promise<void> {
+    const trimmedQuery = this.host.baseQuery?.trim();
     const { facetFetchQueryKey } = this;
-    if (this.fetchesInProgress.has(facetFetchQueryKey)) return;
     this.fetchesInProgress.add(facetFetchQueryKey);
+    this.previousFacetQueryKey = facetFetchQueryKey;
+    this.previousFacetInternalFilters = this.internalFiltersKey;
+    this.previousFacetSearchService = this.host.searchService;
 
     this.setFacetsLoading(true);
 
@@ -1076,6 +1174,7 @@ export class CollectionBrowserDataSource
     const { aggregations, collectionTitles, tvChannelAliases } =
       success.response;
     this.aggregations = aggregations;
+    this.hasCachedFacets = true;
 
     const useDateHistogram =
       this.host.searchType === SearchType.TV || this.host.isTVCollection;
