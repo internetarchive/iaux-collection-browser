@@ -67,6 +67,12 @@ export class CollectionBrowserDataSource
   private fetchesInProgress = new Set<string>();
 
   /**
+   * AbortControllers keyed by fetch ID so superseded searches are cancelled
+   * and identity-checked even when the same query key repeats (A -> B -> A).
+   */
+  private fetchControllers = new Map<string, AbortController>();
+
+  /**
    * A record of the query key used for the last search.
    * If this changes, we need to load new results.
    */
@@ -264,7 +270,8 @@ export class CollectionBrowserDataSource
     this.queryInitialized = false;
     this.facetsLoading = false;
 
-    // Invalidate any fetches in progress
+    // Cancel and invalidate any fetches in progress
+    this.abortAllFetches(false);
     this.fetchesInProgress.clear();
 
     this.setTotalResultCount(0);
@@ -278,12 +285,32 @@ export class CollectionBrowserDataSource
     if (Object.keys(this.pages).length < this.host.maxPagesToManage) {
       this.pages = {};
 
-      // Invalidate any page fetches in progress (keep facet fetches)
+      // Cancel and invalidate any page fetches in progress (keep facet fetches)
+      this.abortAllFetches(true);
       this.fetchesInProgress.forEach(key => {
         if (!key.startsWith('facets-')) this.fetchesInProgress.delete(key);
       });
       this.requestHostUpdate();
     }
+  }
+
+  private abortAllFetches(keepFacets: boolean): void {
+    for (const [key, controller] of this.fetchControllers.entries()) {
+      if (keepFacets && key.startsWith('facets-')) continue;
+      this.fetchControllers.delete(key);
+      controller.abort();
+    }
+  }
+
+  private isAbortedSearch(
+    controller: AbortController,
+    searchResponse?: { error?: { type?: string; name?: string } },
+  ): boolean {
+    return (
+      controller.signal.aborted ||
+      searchResponse?.error?.type === 'SearchService.Aborted' ||
+      searchResponse?.error?.name === 'AbortError'
+    );
   }
 
   /**
@@ -1022,12 +1049,14 @@ export class CollectionBrowserDataSource
 
     const { facetFetchQueryKey } = this;
     if (this.fetchesInProgress.has(facetFetchQueryKey)) return;
+    const controller = new AbortController();
     this.fetchesInProgress.add(facetFetchQueryKey);
+    this.fetchControllers.set(facetFetchQueryKey, controller);
 
     this.setFacetsLoading(true);
 
     const sortParams = this.host.sortParam ? [this.host.sortParam] : [];
-    const params: SearchParams = {
+    const params: SearchParams & { signal?: AbortSignal } = {
       ...this.pageSpecifierParams,
       query: trimmedQuery || '',
       identifiers: this.host.identifiers,
@@ -1035,6 +1064,7 @@ export class CollectionBrowserDataSource
       filters: this.filterMap,
       // Fetch a few extra buckets beyond the 6 we show, in case some get suppressed
       aggregationsSize: 10,
+      signal: controller.signal,
       // Note: we don't need an aggregations param to fetch the default aggregations from the PPS.
       // The default aggregations for the search_results page type should be what we need here.
     };
@@ -1043,19 +1073,31 @@ export class CollectionBrowserDataSource
       'aggregations',
     );
 
+    if (
+      controller.signal.aborted ||
+      this.fetchControllers.get(facetFetchQueryKey) !== controller
+    ) {
+      return;
+    }
+
     const searchResponse = await this.host.searchService?.search(
       params,
       this.effectiveSearchType,
     );
     const success = searchResponse?.success;
 
-    // This is checking to see if the query has changed since the data was fetched.
-    // If so, we just want to discard this set of aggregations because they are
-    // likely no longer valid for the newer query.
-    const queryChangedSinceFetch =
-      !this.fetchesInProgress.has(facetFetchQueryKey);
+    // Verify controller identity so a late response from an earlier identical query
+    // (A -> B -> A) cannot overwrite or clear the newer one.
+    const isCurrentFetch =
+      this.fetchControllers.get(facetFetchQueryKey) === controller;
+    if (!isCurrentFetch) return;
+    this.fetchControllers.delete(facetFetchQueryKey);
     this.fetchesInProgress.delete(facetFetchQueryKey);
-    if (queryChangedSinceFetch) return;
+
+    if (this.isAbortedSearch(controller, searchResponse)) {
+      this.setFacetsLoading(false);
+      return;
+    }
 
     if (!success) {
       const errorMsg = searchResponse?.error?.message;
@@ -1138,8 +1180,11 @@ export class CollectionBrowserDataSource
     const currentPageKey = `${pageFetchQueryKey}-p:${pageNumber}`;
     if (this.fetchesInProgress.has(currentPageKey)) return;
 
+    const controller = new AbortController();
     for (let i = 0; i < numPages; i += 1) {
-      this.fetchesInProgress.add(`${pageFetchQueryKey}-p:${pageNumber + i}`);
+      const pageKey = `${pageFetchQueryKey}-p:${pageNumber + i}`;
+      this.fetchesInProgress.add(pageKey);
+      this.fetchControllers.set(pageKey, controller);
     }
     this.previousQueryKey = pageFetchQueryKey;
 
@@ -1167,7 +1212,7 @@ export class CollectionBrowserDataSource
       }
     }
 
-    const params: SearchParams = {
+    const params: SearchParams & { signal?: AbortSignal } = {
       ...this.pageSpecifierParams,
       query: trimmedQuery || '',
       identifiers: this.host.identifiers,
@@ -1176,8 +1221,16 @@ export class CollectionBrowserDataSource
       sort: sortParams,
       filters: this.filterMap,
       aggregations: { omit: true },
+      signal: controller.signal,
     };
     params.uid = await this.requestUID(params, 'hits');
+
+    if (
+      controller.signal.aborted ||
+      this.fetchControllers.get(currentPageKey) !== controller
+    ) {
+      return;
+    }
 
     // log('=== FIRING PAGE REQUEST ===', params);
     const searchResponse = await this.host.searchService?.search(
@@ -1187,11 +1240,22 @@ export class CollectionBrowserDataSource
     // log('=== RECEIVED PAGE RESPONSE IN CB ===', searchResponse);
     const success = searchResponse?.success;
 
-    // This is checking to see if the fetch has been invalidated since it was fired off.
-    // If so, we just want to discard the response since it is for an obsolete query state.
-    if (!this.fetchesInProgress.has(currentPageKey)) return;
+    // Verify controller identity so a late response from an earlier identical query
+    // (A -> B -> A) cannot overwrite results or emit an error for the newer request.
+    const isCurrentFetch =
+      this.fetchControllers.get(currentPageKey) === controller;
+    if (!isCurrentFetch) return;
     for (let i = 0; i < numPages; i += 1) {
-      this.fetchesInProgress.delete(`${pageFetchQueryKey}-p:${pageNumber + i}`);
+      const pageKey = `${pageFetchQueryKey}-p:${pageNumber + i}`;
+      if (this.fetchControllers.get(pageKey) === controller) {
+        this.fetchControllers.delete(pageKey);
+      }
+      this.fetchesInProgress.delete(pageKey);
+    }
+
+    if (this.isAbortedSearch(controller, searchResponse)) {
+      this.setSearchResultsLoading(false);
+      return;
     }
 
     if (!success) {

@@ -2799,6 +2799,9 @@ describe('Collection Browser', () => {
     el.isManageView = true;
     await el.dataSource.fetchPage(1, numberOfPages);
     await el.updateComplete;
+    await waitUntil(
+      () => Object.keys(el.dataSource.getAllPages()).length === numberOfPages,
+    );
 
     const initialResults = el.dataSource.getAllPages();
     expect(Object.keys(initialResults).length).to.deep.equal(numberOfPages);
