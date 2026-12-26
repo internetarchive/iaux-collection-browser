@@ -1,12 +1,21 @@
-import { expect, fixture } from '@open-wc/testing';
+import { expect, fixture, waitUntil } from '@open-wc/testing';
 import { html } from 'lit';
 import sinon from 'sinon';
-import { ItemHit, SearchType } from '@internetarchive/search-service';
+import {
+  ItemHit,
+  type SearchParams,
+  type SearchResponse,
+  type SearchServiceError,
+  type SearchServiceInterface,
+  SearchType,
+} from '@internetarchive/search-service';
+import type { Result } from '@internetarchive/result-type';
 import { CollectionBrowserDataSource } from '../../src/data-source/collection-browser-data-source';
 import { TileModel } from '../../src/models';
 import type { CollectionBrowser } from '../../src/collection-browser';
 import '../../src/collection-browser';
 import { MockSearchService } from '../mocks/mock-search-service';
+import { getMockSuccessSingleResult } from '../mocks/mock-search-responses';
 
 const dataPage: TileModel[] = [
   new TileModel(
@@ -187,6 +196,180 @@ describe('Collection Browser Data Source', () => {
       const dataSource = new CollectionBrowserDataSource(host);
       host.addController(dataSource);
       expect(dataSource.canPerformSearch).to.be.false;
+      host.removeController(dataSource);
+    });
+  });
+
+  describe('aborting superseded searches', () => {
+    interface DeferredCall {
+      params: SearchParams & { signal?: AbortSignal };
+      resolve: (res: Result<SearchResponse, SearchServiceError>) => void;
+    }
+
+    function makeResultWithId(
+      identifier: string,
+    ): Result<SearchResponse, SearchServiceError> {
+      const base = getMockSuccessSingleResult();
+      if (base.success) {
+        base.success.response.results = [
+          new ItemHit({ fields: { identifier } }),
+        ];
+      }
+      return base;
+    }
+
+    class DeferredSearchService implements SearchServiceInterface {
+      calls: DeferredCall[] = [];
+
+      async search(
+        params: SearchParams & { signal?: AbortSignal },
+      ): Promise<Result<SearchResponse, SearchServiceError>> {
+        return new Promise(resolve => {
+          this.calls.push({ params, resolve });
+        });
+      }
+
+      async itemDetails(): Promise<Result<SearchResponse, SearchServiceError>> {
+        throw new Error('not implemented');
+      }
+
+      get hitCalls(): DeferredCall[] {
+        return this.calls.filter(c => c.params.aggregations?.omit === true);
+      }
+
+      get facetCalls(): DeferredCall[] {
+        return this.calls.filter(c => c.params.aggregations?.omit !== true);
+      }
+    }
+
+    it('aborts superseded queries and ignores out-of-order A -> B -> A responses without showing errors', async () => {
+      const service = new DeferredSearchService();
+      const errorSpy = sinon.spy();
+      host.addEventListener('search-error', errorSpy);
+      host.searchService = service;
+      host.facetLoadStrategy = 'off';
+
+      const dataSource = new CollectionBrowserDataSource(host);
+      host.installDataSourceAndQueryState(dataSource, {
+        searchType: SearchType.METADATA,
+        baseQuery: 'alpha',
+        sortDirection: null,
+        selectedTitleFilter: null,
+        selectedCreatorFilter: null,
+      });
+      await host.updateComplete;
+      await waitUntil(() => service.hitCalls.length >= 1);
+      const firstA = service.hitCalls[0];
+
+      // A -> B: first A must be aborted
+      host.baseQuery = 'beta';
+      await host.updateComplete;
+      await waitUntil(() => service.hitCalls.length >= 2);
+      const callB = service.hitCalls[1];
+      expect(firstA.params.signal?.aborted).to.be.true;
+      expect(callB.params.signal?.aborted).to.be.false;
+
+      // B -> A: B must be aborted, second A stays active
+      host.baseQuery = 'alpha';
+      await host.updateComplete;
+      await waitUntil(() => service.hitCalls.length >= 3);
+      const secondA = service.hitCalls[2];
+      expect(callB.params.signal?.aborted).to.be.true;
+      expect(secondA.params.signal?.aborted).to.be.false;
+
+      // Out-of-order: second A resolves first with the authoritative result
+      secondA.resolve(makeResultWithId('authoritative-a'));
+      await dataSource.initialSearchComplete;
+      expect(dataSource.getPage(1)[0].identifier).to.equal('authoritative-a');
+
+      // Stale first A and B resolve late (one as abort error, one as stale success)
+      firstA.resolve({
+        error: {
+          name: 'SearchService.Aborted',
+          message: 'aborted',
+          type: 'SearchService.Aborted',
+        } as unknown as SearchServiceError,
+      });
+      callB.resolve(makeResultWithId('stale-b'));
+      await new Promise(r => {
+        setTimeout(r, 0);
+      });
+
+      expect(dataSource.getPage(1)[0].identifier).to.equal('authoritative-a');
+      expect(dataSource.queryErrorMessage).to.be.undefined;
+      expect(errorSpy.callCount).to.equal(0);
+
+      host.removeController(dataSource);
+    });
+
+    it('never surfaces an aborted response as a user-facing error', async () => {
+      const service = new DeferredSearchService();
+      const errorSpy = sinon.spy();
+      const loadingSpy = sinon.spy(host, 'setSearchResultsLoading');
+      host.addEventListener('search-error', errorSpy);
+      host.searchService = service;
+      host.facetLoadStrategy = 'off';
+
+      const dataSource = new CollectionBrowserDataSource(host);
+      host.installDataSourceAndQueryState(dataSource, {
+        searchType: SearchType.METADATA,
+        baseQuery: 'alpha',
+        sortDirection: null,
+        selectedTitleFilter: null,
+        selectedCreatorFilter: null,
+      });
+      await host.updateComplete;
+      await waitUntil(() => service.hitCalls.length >= 1);
+      const callA = service.hitCalls[0];
+
+      // Even if a backend returns an AbortError without local controller.abort()
+      callA.resolve({
+        error: {
+          name: 'AbortError',
+          message: 'The user aborted a request.',
+          type: 'SearchService.NetworkError',
+        } as unknown as SearchServiceError,
+      });
+      await dataSource.initialSearchComplete;
+
+      expect(dataSource.queryErrorMessage).to.be.undefined;
+      expect(loadingSpy.lastCall.args[0]).to.be.false;
+      expect(errorSpy.callCount).to.equal(0);
+
+      host.removeController(dataSource);
+    });
+
+    it('clears facetsLoading when a facet request returns an abort error', async () => {
+      const service = new DeferredSearchService();
+      const facetsLoadingSpy = sinon.spy(host, 'setFacetsLoading');
+      host.searchService = service;
+      host.facetLoadStrategy = 'eager';
+
+      const dataSource = new CollectionBrowserDataSource(host);
+      host.installDataSourceAndQueryState(dataSource, {
+        searchType: SearchType.METADATA,
+        baseQuery: 'alpha',
+        sortDirection: null,
+        selectedTitleFilter: null,
+        selectedCreatorFilter: null,
+      });
+      await host.updateComplete;
+      await waitUntil(
+        () => service.hitCalls.length >= 1 && service.facetCalls.length >= 1,
+      );
+
+      service.hitCalls[0].resolve(makeResultWithId('item-1'));
+      service.facetCalls[0].resolve({
+        error: {
+          name: 'SearchService.Aborted',
+          message: 'aborted',
+          type: 'SearchService.Aborted',
+        } as unknown as SearchServiceError,
+      });
+      await dataSource.initialSearchComplete;
+
+      expect(facetsLoadingSpy.lastCall.args[0]).to.be.false;
+
       host.removeController(dataSource);
     });
   });
