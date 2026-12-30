@@ -107,7 +107,7 @@
 <target state="needs-review-translation"><x id="0" equiv-text="${titleText}"/>, <x id="1" equiv-text="${new Intl.NumberFormat(getLocale()).format(bucket.count)}"/> Ergebnisse</target>
 </trans-unit>
 <trans-unit id="sd733957613ccaa59">
-  <source><x id="0" equiv-text="${facetTitles[this.facetKey]}"/> values</source>
+  <source><x id="0" equiv-text="${this.groupInfo?.title ?? this.facetKey}"/> values</source>
 <target state="needs-review-translation"><x id="0" equiv-text="${facetTitles[this.facetKey]}"/> Werte</target>
 </trans-unit>
 <trans-unit id="s320992e58900cc86">
