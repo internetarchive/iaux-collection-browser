@@ -122,6 +122,13 @@ export class CollectionFacets extends LitElement {
 
   @property({ type: Boolean }) isTvSearch = false;
 
+  /**
+   * Whether the host allows searching by filters alone (collection-browser's
+   * `allowFilterOnlySearch`). Passed to the "More…" dialog so it can fetch
+   * values for a search with no query.
+   */
+  @property({ type: Boolean }) allowFilterOnlySearch = false;
+
   @property({ type: Array }) facetDisplayOrder: readonly FacetGroupKey[] =
     defaultFacetDisplayOrder;
 
@@ -848,6 +855,7 @@ export class CollectionFacets extends LitElement {
         .selectedFacets=${this.selectedFacets}
         .sortedBy=${sortedBy}
         .isTvSearch=${this.isTvSearch}
+        .allowFilterOnlySearch=${this.allowFilterOnlySearch}
         @facetsChanged=${(e: CustomEvent) => {
           const event = new CustomEvent<SelectedFacets>('facetsChanged', {
             detail: e.detail,

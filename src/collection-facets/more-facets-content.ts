@@ -110,6 +110,13 @@ export class MoreFacetsContent extends LitElement {
 
   @property({ type: Boolean }) isTvSearch = false;
 
+  /**
+   * Whether the host allows searching by filters alone, with no query (see
+   * collection-browser's `allowFilterOnlySearch`). When true, the dialog
+   * fetches its values for a search page with no query.
+   */
+  @property({ type: Boolean }) allowFilterOnlySearch = false;
+
   @property({ type: Object }) modalManager?: ModalManagerInterface;
 
   @property({ type: Object }) searchService?: SearchServiceInterface;
@@ -276,7 +283,19 @@ export class MoreFacetsContent extends LitElement {
     if (!this.facetKey) return; // Can't fetch facets if we don't know what type of facets we need!
 
     const trimmedQuery = this.query?.trim();
-    if (!trimmedQuery && this.isSearchResultsPage) return; // The search page _requires_ a query
+    // The search page requires a query, unless the host allows searching by
+    // filters alone. Without one, there is nothing to fetch: say so rather
+    // than leave the loader spinning.
+    if (
+      !trimmedQuery &&
+      this.isSearchResultsPage &&
+      !this.allowFilterOnlySearch
+    ) {
+      this.loadFailed = true;
+      this.aggregations = undefined;
+      this.facetsLoading = false;
+      return;
+    }
 
     const aggregations = {
       simpleParams: [this.facetKey],

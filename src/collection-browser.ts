@@ -1672,6 +1672,7 @@ export class CollectionBrowser
         ?facetsLoading=${this.facetsLoading}
         ?histogramAggregationLoading=${this.facetsLoading}
         ?suppressMediatypeFacets=${this.suppressMediatypeFacets}
+        ?allowFilterOnlySearch=${this.allowFilterOnlySearch}
         @facetClick=${this.facetClickHandler}
         @facetsChanged=${this.facetsChanged}
         @histogramDateRangeUpdated=${this.histogramDateRangeUpdated}
