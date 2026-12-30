@@ -15,6 +15,7 @@ import {
 } from '../src/models';
 import { MockSearchService } from './mocks/mock-search-service';
 import { MockAnalyticsHandler } from './mocks/mock-analytics-handler';
+import { TrackingResizeObserver } from './mocks/tracking-resize-observer';
 import {
   analyticsActions,
   analyticsCategories,
@@ -1582,6 +1583,39 @@ describe('Collection Browser', () => {
     } finally {
       observeSpy.restore();
     }
+  });
+
+  it('disconnects its controllers when removed, and reconnects them when re-attached', async () => {
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser></collection-browser>`,
+    );
+    const hostConnected = sinon.spy();
+    const hostDisconnected = sinon.spy();
+    el.addController({ hostConnected, hostDisconnected });
+    hostConnected.resetHistory();
+    const parent = el.parentElement as HTMLElement;
+
+    el.remove();
+    expect(hostDisconnected.callCount).to.equal(1);
+
+    parent.appendChild(el);
+    expect(hostConnected.callCount).to.equal(1);
+  });
+
+  it('does not observe an observer assigned while detached until re-attached', async () => {
+    const el = await fixture<CollectionBrowser>(
+      html`<collection-browser></collection-browser>`,
+    );
+    const parent = el.parentElement as HTMLElement;
+    el.remove();
+
+    const resizeObserver = new TrackingResizeObserver();
+    el.resizeObserver = resizeObserver;
+    await el.updateComplete;
+    expect(resizeObserver.handlers.has(el)).to.be.false;
+
+    parent.appendChild(el);
+    expect(resizeObserver.handlers.has(el)).to.be.true;
   });
 
   it('defers setting up scroll listeners until re-attached when updated while detached', async () => {

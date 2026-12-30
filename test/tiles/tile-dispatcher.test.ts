@@ -4,6 +4,7 @@ import sinon from 'sinon';
 import type { TileDispatcher } from '../../src/tiles/tile-dispatcher';
 
 import '../../src/tiles/tile-dispatcher';
+import { TrackingResizeObserver } from '../mocks/tracking-resize-observer';
 import type { ItemTile } from '../../src/tiles/grid/item-tile';
 import { TileHoverPane } from '../../src/tiles/hover/tile-hover-pane';
 import type { HoverPaneProperties } from '../../src/tiles/hover/hover-pane-controller';
@@ -315,6 +316,60 @@ describe('Tile Dispatcher', () => {
       `);
 
       await expect(el).to.be.accessible();
+    });
+  });
+
+  describe('when removed from the page', () => {
+    const tileFixture = (resizeObserver: TrackingResizeObserver) =>
+      fixture<TileDispatcher>(html`
+        <tile-dispatcher
+          .resizeObserver=${resizeObserver}
+          .tileDisplayMode=${'grid'}
+          .model=${{ mediatype: 'texts' }}
+        >
+        </tile-dispatcher>
+      `);
+
+    it('disconnects its controllers, and reconnects them when re-attached', async () => {
+      const el = await tileFixture(new TrackingResizeObserver());
+      const hostConnected = sinon.spy();
+      const hostDisconnected = sinon.spy();
+      el.addController({ hostConnected, hostDisconnected });
+      hostConnected.resetHistory();
+      const parent = el.parentElement as HTMLElement;
+
+      el.remove();
+      expect(hostDisconnected.callCount).to.equal(1);
+
+      parent.appendChild(el);
+      expect(hostConnected.callCount).to.equal(1);
+    });
+
+    it('stops resize observation, and resumes it when re-attached', async () => {
+      const resizeObserver = new TrackingResizeObserver();
+      const el = await tileFixture(resizeObserver);
+      const parent = el.parentElement as HTMLElement;
+      expect(resizeObserver.handlers.has(el)).to.be.true;
+
+      el.remove();
+      expect(resizeObserver.handlers.has(el)).to.be.false;
+
+      parent.appendChild(el);
+      expect(resizeObserver.handlers.has(el)).to.be.true;
+    });
+
+    it('does not observe an observer assigned while detached until re-attached', async () => {
+      const el = await tileFixture(new TrackingResizeObserver());
+      const parent = el.parentElement as HTMLElement;
+      el.remove();
+
+      const resizeObserver = new TrackingResizeObserver();
+      el.resizeObserver = resizeObserver;
+      await el.updateComplete;
+      expect(resizeObserver.handlers.has(el)).to.be.false;
+
+      parent.appendChild(el);
+      expect(resizeObserver.handlers.has(el)).to.be.true;
     });
   });
 });
