@@ -3,6 +3,7 @@ import { configureLocalization } from '@lit/localize';
 import { html } from 'lit';
 import { SortField } from '../../src/models';
 import { templates } from '../../src/locales/es';
+import { templates as frTemplates } from '../../src/locales/fr';
 import type { EmptyPlaceholder } from '../../src/empty-placeholder';
 import type { ManageBar } from '../../src/manage/manage-bar';
 import type { SortFilterBar } from '../../src/sort-filter-bar/sort-filter-bar';
@@ -21,10 +22,19 @@ import '../../src/tiles/overlay/text-overlay';
 
 // This package never configures localization. The app that uses it does, once,
 // and this file stands in for that app.
+const localeModules = {
+  es: () => import('../../src/locales/es'),
+  fr: () => import('../../src/locales/fr'),
+  de: () => import('../../src/locales/de'),
+  'pt-BR': () => import('../../src/locales/pt-BR'),
+  ru: () => import('../../src/locales/ru'),
+  'zh-Hans': () => import('../../src/locales/zh-Hans'),
+};
+
 const { setLocale } = configureLocalization({
   sourceLocale: 'en',
-  targetLocales: ['es'],
-  loadLocale: () => import('../../src/locales/es'),
+  targetLocales: ['es', 'fr', 'de', 'pt-BR', 'ru', 'zh-Hans'],
+  loadLocale: locale => localeModules[locale as keyof typeof localeModules](),
 });
 
 /** Ids of the units in `xliff` that have a non-blank target. */
@@ -35,7 +45,7 @@ function translatedIds(xliff: string): string[] {
     ),
   ]
     .filter(([, , unit]) => {
-      const target = /<target>([\s\S]*?)<\/target>/.exec(unit);
+      const target = /<target[^>]*>([\s\S]*?)<\/target>/.exec(unit);
       return target !== null && target[1].trim() !== '';
     })
     .map(([, id]) => id);
@@ -189,5 +199,72 @@ describe('published es locale', () => {
 
     expect(itemCount()).to.equal('76.965 elementos');
     expect(itemSize()).to.equal('1023,9 terabytes');
+  });
+});
+
+describe('published fr locale', () => {
+  afterEach(async () => {
+    await setLocale('en');
+  });
+
+  it('has exactly the translated units in the XLIFF', async () => {
+    const response = await fetch('/xliff/fr.xlf');
+    expect(response.ok).to.be.true;
+    const ids = translatedIds(await response.text());
+
+    expect(ids).to.not.be.empty;
+    expect(Object.keys(frTemplates).sort()).to.deep.equal([...ids].sort());
+  });
+
+  it('renders text and locale-formatted numbers in French', async () => {
+    const collectionTile = await fixture<CollectionTile>(html`
+      <collection-tile
+        .model=${{
+          identifier: 'foo',
+          mediatype: 'collection',
+          itemCount: 76965,
+          collectionSize: 1125833936144957.5,
+        }}
+      ></collection-tile>
+    `);
+    const sortBar = await fixture<SortFilterBar>(html`
+      <sort-filter-bar .selectedSort=${SortField.relevance}></sort-filter-bar>
+    `);
+
+    await setLocale('fr');
+    await collectionTile.updateComplete;
+    await sortBar.updateComplete;
+
+    const text = (el: Element | null | undefined) =>
+      el?.textContent?.trim().replace(/[\u202f\u00a0]/g, ' ');
+    expect(
+      text(collectionTile.shadowRoot?.querySelector('#item-count')),
+    ).to.equal('76 965 éléments');
+    expect(
+      text(collectionTile.shadowRoot?.querySelector('#item-size')),
+    ).to.equal('1 023,9 téraoctets');
+    expect(
+      text(sortBar.shadowRoot?.querySelector('#sort-dropdown .dropdown-label')),
+    ).to.equal('Pertinence');
+  });
+});
+
+describe('published de, pt-BR, ru and zh-Hans locales', () => {
+  afterEach(async () => {
+    await setLocale('en');
+  });
+
+  (['de', 'pt-BR', 'ru', 'zh-Hans'] as const).forEach(locale => {
+    it(`${locale} has exactly the translated units in the XLIFF`, async () => {
+      const module = await localeModules[locale]();
+      const response = await fetch(`/xliff/${locale}.xlf`);
+      expect(response.ok).to.be.true;
+      const ids = translatedIds(await response.text());
+
+      expect(ids).to.not.be.empty;
+      expect(Object.keys(module.templates).sort()).to.deep.equal(
+        [...ids].sort(),
+      );
+    });
   });
 });

@@ -398,7 +398,7 @@
 </trans-unit>
 <trans-unit id="sd8c92230dc431a1b">
   <source><x id="0" equiv-text="${titleText}"/>, <x id="1" equiv-text="${new Intl.NumberFormat(getLocale()).format(bucket.count)}"/> results</source>
-<target><x id="0" equiv-text="${titleText}"/>, <x id="1" equiv-text="${bucket.count}"/> resultados</target>
+<target><x id="0" equiv-text="${titleText}"/>, <x id="1" equiv-text="${new Intl.NumberFormat(getLocale()).format(bucket.count)}"/> resultados</target>
 </trans-unit>
 <trans-unit id="sd574f2d5de170480">
   <source>Apply filters</source>
@@ -650,15 +650,15 @@
 </trans-unit>
 <trans-unit id="s1228605ee65ddefa">
   <source><x id="0" equiv-text="${formattedCount}"/> result</source>
-<target><x id="0" equiv-text="${this.numResults}"/> resultado</target>
+<target><x id="0" equiv-text="${formattedCount}"/> resultado</target>
 </trans-unit>
 <trans-unit id="s387a4a41718122cb">
   <source><x id="0" equiv-text="${formattedCount}"/> results</source>
-<target><x id="0" equiv-text="${this.numResults}"/> resultados</target>
+<target><x id="0" equiv-text="${formattedCount}"/> resultados</target>
 </trans-unit>
 <trans-unit id="s1649fb48f787df05">
   <source><x id="0" equiv-text="${letter}"/>: <x id="1" equiv-text="${formattedCount}"/> results</source>
-<target><x id="0" equiv-text="${letter}"/>: <x id="1" equiv-text="${count}"/> resultados</target>
+<target><x id="0" equiv-text="${letter}"/>: <x id="1" equiv-text="${formattedCount}"/> resultados</target>
 </trans-unit>
 <trans-unit id="sa63f9a6193ff70ad">
   <source>Sorting options</source>
