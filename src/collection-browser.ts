@@ -1975,6 +1975,7 @@ export class CollectionBrowser
     }
 
     this.teardownScrollListeners();
+    super.disconnectedCallback?.();
   }
 
   handleResize(entry: ResizeObserverEntry): void {
@@ -2229,7 +2230,10 @@ export class CollectionBrowser
   }
 
   private setupResizeObserver() {
-    if (!this.resizeObserver || !this.contentContainer) return;
+    // The shared observer holds its handlers, so a detached element must not join
+    if (!this.resizeObserver || !this.contentContainer || !this.isConnected) {
+      return;
+    }
     this.resizeObserver.addObserver({
       target: this.contentContainer,
       handler: this,

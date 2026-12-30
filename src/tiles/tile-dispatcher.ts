@@ -253,8 +253,15 @@ export class TileDispatcher
     this.currentHeight = entry.contentRect.height;
   }
 
+  connectedCallback(): void {
+    super.connectedCallback();
+    // A tile that was moved or re-attached has to be observed again
+    if (this.hasUpdated) this.startResizeObservation();
+  }
+
   disconnectedCallback(): void {
     this.stopResizeObservation(this.resizeObserver);
+    super.disconnectedCallback();
   }
 
   private stopResizeObservation(observer?: SharedResizeObserverInterface) {
@@ -266,6 +273,8 @@ export class TileDispatcher
 
   private startResizeObservation() {
     this.stopResizeObservation(this.resizeObserver);
+    // The shared observer holds its handlers, so a detached tile must not join
+    if (!this.isConnected) return;
     this.resizeObserver?.addObserver({
       handler: this,
       target: this.container,
