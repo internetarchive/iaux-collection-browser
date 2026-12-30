@@ -249,6 +249,46 @@ describe('More facets content', () => {
       );
     });
 
+    it('offers the rest of a group once one of its values is selected', async () => {
+      // The patron selected Canada, then opened "More…" on Country to add
+      // another country.
+      const country = {
+        key: 'country',
+        title: 'Country',
+        pluralTitle: 'Countries',
+      };
+      const selectedFacets: SelectedFacets = {
+        ...getDefaultSelectedFacets([country]),
+        country: { Canada: { key: 'Canada', count: 4, state: 'selected' } },
+      };
+      const el = await fixture<MoreFacetsContent>(
+        html`<more-facets-content
+          .searchService=${new DemoSearchService()}
+          .query=${''}
+          .filterMap=${canadaOnly}
+          .extraFacetGroups=${[country]}
+          .selectedFacets=${selectedFacets}
+          allowFilterOnlySearch
+        ></more-facets-content>`,
+      );
+      el.facetKey = 'country';
+      await waitUntil(
+        () => scrollerIn(el)?.buckets.length,
+        'values never loaded',
+      );
+
+      expect(
+        scrollerIn(el)?.buckets.map(b => [b.key, b.count]),
+      ).to.have.deep.members([
+        ['Canada', 4],
+        ['Brazil', 3],
+        ['Austria', 3],
+        ['Kenya', 2],
+      ]);
+      expect(stateOf(el, 'Canada')).to.equal('selected');
+      expect(stateOf(el, 'Brazil')).to.equal('none');
+    });
+
     it("doesn't search, and stops loading, when the host doesn't allow it", async () => {
       const { el, searchSpy } = await openOnSearchPage(false);
 

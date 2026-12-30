@@ -102,6 +102,20 @@ function passesFieldFilter(
   return !includes.length || includes.some(value => values.includes(value));
 }
 
+/**
+ * The filters without any of one field's own: its selected values, hidden
+ * values and range. archive.org's search counts a facet group this way, so a
+ * selection leaves the group's other values in place to select too, a hidden
+ * value keeps its count, and a year range leaves the Year group and the date
+ * histogram whole. Every other group narrows to the results.
+ */
+function withoutOwnFilters(filters: FilterMap, field: string): FilterMap {
+  if (!(field in filters)) return filters;
+  const rest = { ...filters };
+  delete rest[field];
+  return rest;
+}
+
 /** Whether every word of the query is in the item's title. */
 function matchesQuery(item: DemoItem, query: string): boolean {
   const title = item.title.toLowerCase();
@@ -126,13 +140,15 @@ export class DemoSearchService implements SearchServiceInterface {
   ): Promise<Result<SearchResponse, SearchServiceError>> {
     const query = params.query?.trim() ?? '';
     const filters = params.filters ?? {};
-    const matches = this.items.filter(
-      item =>
-        matchesQuery(item, query) &&
-        Object.entries(filters).every(([field, filter]) =>
-          passesFieldFilter(item, field, filter),
-        ),
-    );
+    const matching = (filterMap: FilterMap) =>
+      this.items.filter(
+        item =>
+          matchesQuery(item, query) &&
+          Object.entries(filterMap).every(([field, filter]) =>
+            passesFieldFilter(item, field, filter),
+          ),
+      );
+    const matches = matching(filters);
 
     const rows = params.rows ?? 50;
     const page = params.page ?? 1;
@@ -141,7 +157,7 @@ export class DemoSearchService implements SearchServiceInterface {
     const aggregations: Record<string, Aggregation> = {};
     for (const field of FACET_FIELDS) {
       const counts = new Map<string, number>();
-      for (const item of matches) {
+      for (const item of matching(withoutOwnFilters(filters, field))) {
         for (const value of fieldValues(item, field)) {
           counts.set(value, (counts.get(value) ?? 0) + 1);
         }
@@ -153,7 +169,9 @@ export class DemoSearchService implements SearchServiceInterface {
           .sort((a, b) => b.doc_count - a.doc_count),
       });
     }
-    aggregations.year_histogram = this.yearHistogram(matches);
+    aggregations.year_histogram = this.yearHistogram(
+      matching(withoutOwnFilters(filters, 'year')),
+    );
 
     return {
       success: {
@@ -193,8 +211,9 @@ export class DemoSearchService implements SearchServiceInterface {
   }
 
   /**
-   * Yearly counts over every item's years, so the date picker's range stays
-   * put as filters narrow the matches.
+   * Yearly counts, over every item's years so the date picker's range stays
+   * put. Counted without the year filter (see `withoutOwnFilters`), so the
+   * other filters narrow it but a chosen year range doesn't.
    */
   private yearHistogram(matches: readonly DemoItem[]): Aggregation {
     const years = this.items.map(item => item.year);
