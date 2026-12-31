@@ -1,3 +1,9 @@
+import {
+  AggregationSortType,
+  FilterConstraint,
+  type FilterMap,
+} from '@internetarchive/search-service';
+import { DemoSearchService } from '../../src/demo/demo-search-service';
 import { aTimeout, expect, fixture, waitUntil } from '@open-wc/testing';
 import sinon from 'sinon';
 import { html } from 'lit';
@@ -200,6 +206,98 @@ describe('More facets content', () => {
     expect(searchService.searchParams?.pageTarget).to.equal('foobar');
   });
 
+  describe('a search by filters alone (no query)', () => {
+    // A patron filtered the demo items to Canada with no query, then opened
+    // "More…" on a facet group.
+    const canadaOnly = {
+      country: { Canada: FilterConstraint.INCLUDE },
+    } as FilterMap;
+
+    async function openOnSearchPage(allowFilterOnlySearch: boolean) {
+      const searchService = new DemoSearchService();
+      const searchSpy = sinon.spy(searchService, 'search');
+      const el = await fixture<MoreFacetsContent>(
+        html`<more-facets-content
+          .searchService=${searchService}
+          .query=${''}
+          .filterMap=${canadaOnly}
+          .selectedFacets=${getDefaultSelectedFacets()}
+          ?allowFilterOnlySearch=${allowFilterOnlySearch}
+        ></more-facets-content>`,
+      );
+      el.facetKey = 'mediatype';
+      await waitUntil(() => !el.facetsLoading, 'dialog never stopped loading');
+      return { el, searchSpy };
+    }
+
+    it('loads the values when the host allows it', async () => {
+      const { el, searchSpy } = await openOnSearchPage(true);
+
+      expect(searchSpy.callCount).to.equal(1);
+      expect(searchSpy.firstCall.args[0].query).to.equal('');
+      expect(searchSpy.firstCall.args[0].filters).to.deep.equal(canadaOnly);
+      expect(el.shadowRoot?.querySelector('.load-error')).not.to.exist;
+
+      // Canada's 4 demo items: 1 each of audio and movies, 2 texts.
+      const scroller = scrollerIn(el);
+      expect(scroller?.buckets.map(b => [b.key, b.count])).to.have.deep.members(
+        [
+          ['texts', 2],
+          ['audio', 1],
+          ['movies', 1],
+        ],
+      );
+    });
+
+    it('offers the rest of a group once one of its values is selected', async () => {
+      // The patron selected Canada, then opened "More…" on Country to add
+      // another country.
+      const country = {
+        key: 'country',
+        title: 'Country',
+        pluralTitle: 'Countries',
+      };
+      const selectedFacets: SelectedFacets = {
+        ...getDefaultSelectedFacets([country]),
+        country: { Canada: { key: 'Canada', count: 4, state: 'selected' } },
+      };
+      const el = await fixture<MoreFacetsContent>(
+        html`<more-facets-content
+          .searchService=${new DemoSearchService()}
+          .query=${''}
+          .filterMap=${canadaOnly}
+          .extraFacetGroups=${[country]}
+          .selectedFacets=${selectedFacets}
+          allowFilterOnlySearch
+        ></more-facets-content>`,
+      );
+      el.facetKey = 'country';
+      await waitUntil(
+        () => scrollerIn(el)?.buckets.length,
+        'values never loaded',
+      );
+
+      expect(
+        scrollerIn(el)?.buckets.map(b => [b.key, b.count]),
+      ).to.have.deep.members([
+        ['Canada', 4],
+        ['Brazil', 3],
+        ['Austria', 3],
+        ['Kenya', 2],
+      ]);
+      expect(stateOf(el, 'Canada')).to.equal('selected');
+      expect(stateOf(el, 'Brazil')).to.equal('none');
+    });
+
+    it("doesn't search, and stops loading, when the host doesn't allow it", async () => {
+      const { el, searchSpy } = await openOnSearchPage(false);
+
+      expect(searchSpy.called).to.be.false;
+      expect(el.shadowRoot?.querySelector('.facets-loader')).not.to.exist;
+      expect(el.shadowRoot?.querySelector('.load-error')).to.exist;
+    });
+  });
+
   it('queries for more facets using search service within a collection (with query)', async () => {
     const searchService = new MockSearchService();
 
@@ -265,6 +363,43 @@ describe('More facets content', () => {
     expect(keys?.indexOf('2000')).to.equal(24);
     expect(selected?.state).to.equal('selected');
     expect(selected?.count).to.equal(5);
+  });
+
+  it('titles and sorts an extra facet group as it was declared', async () => {
+    const country = {
+      key: 'country',
+      title: 'Country',
+      pluralTitle: 'Countries',
+    };
+    const el = await fixture<MoreFacetsContent>(
+      html`<more-facets-content
+        .facetKey=${'country'}
+        .extraFacetGroups=${[country]}
+        .query=${'extra-facets'}
+        .searchService=${new MockSearchService()}
+        .selectedFacets=${getDefaultSelectedFacets([country])}
+      ></more-facets-content>`,
+    );
+    await waitUntil(
+      () => scrollerIn(el)?.buckets.length,
+      'values never loaded',
+    );
+
+    expect(
+      el.shadowRoot?.querySelector('.title')?.textContent?.trim(),
+    ).to.equal('Country');
+    // So its rows are labelled with the group's title.
+    expect(scrollerIn(el)?.extraFacetGroups).to.deep.equal([country]);
+    expect(scrollerIn(el)?.buckets.map(b => b.key)).to.deep.equal([
+      'Canada',
+      'Brazil',
+      'Austria',
+    ]);
+    const toggle = el.shadowRoot?.querySelector('toggle-switch');
+    // Sorting "by value" is alphabetical for an extra group by default.
+    expect(toggle?.getAttribute('rightValue')).to.equal(
+      String(AggregationSortType.ALPHABETICAL),
+    );
   });
 
   it('cancel button clicked event', async () => {
